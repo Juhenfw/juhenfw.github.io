@@ -316,6 +316,11 @@ export const caseStudies: CaseStudyEntry[] = [
         { value: 'Real-Time', label: 'MCU Concentration Analysis' },
       ],
       techStack: ['EasyEDA', 'Proteus Simulation', '3D Optical Chamber CAD', 'Microcontroller C++', 'Optical-Fluid Sensing'],
+      model3d: {
+        src: '/models/Optical-Fluid.glb',
+        alt: '3D CAD model of Analysis Prototype for Rhodamine B',
+        caption: 'Interactive 3D CAD Assembly — Drag to rotate, scroll to zoom',
+      },
       sections: {
         problem: [
           'Quantifying Rhodamine B dye concentration normally relies on costly, benchtop UV-Vis spectrophotometers that are impractical for compact or field-deployable testing.',
