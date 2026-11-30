@@ -362,6 +362,11 @@ export const caseStudies: CaseStudyEntry[] = [
         { value: 'リアルタイム', label: 'マイコンデータ取得・解析' },
       ],
       techStack: ['EasyEDA', 'Proteus回路シミュレーション', '3D光学チャンバCAD', '組込みC++', '光流体センシング'],
+      model3d: {
+        src: '/models/Optical-Fluid.glb',
+        alt: '作業者追従ツアーロボット 3D CADモデル',
+        caption: 'インタラクティブ3D CADアセンブリ — ドラッグで回転・スクロールで拡大縮小',
+      },
       sections: {
         problem: [
           'ローダミンBなどの化学物質濃度測定には高価かつ大型の卓上UV-Vis分光光度計が必要となり、小型・簡易計測への展開が困難でした。',
