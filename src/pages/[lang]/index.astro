@@ -1,14 +1,15 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import MindOrbitApp from '../../components/MindOrbitApp.astro';
-import { portfolioData, type Lang } from '../../data/portfolio';
+import { portfolioData } from '../../data/portfolio';
+import { SUPPORTED_LANGS, type Lang } from '../../i18n/config';
 
 export function getStaticPaths() {
-  return [{ params: { lang: 'en' } }, { params: { lang: 'ja' } }];
+  return SUPPORTED_LANGS.map((lang) => ({ params: { lang } }));
 }
 
 const { lang } = Astro.params as { lang: Lang };
-const data = portfolioData[lang];
+const data = portfolioData[lang] ?? portfolioData.en;
 ---
 
 <BaseLayout title={data.meta.title} description={data.meta.description} lang={lang}>

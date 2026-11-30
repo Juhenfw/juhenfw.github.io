@@ -1,5 +1,5 @@
 ---
-import type { Lang } from '../data/portfolio';
+import { SUPPORTED_LANGS, type Lang } from '../i18n/config';
 
 interface Props {
   title: string;
@@ -21,11 +21,22 @@ const {
 
 const canonicalURL = new URL(Astro.url.pathname, Astro.site);
 const resolvedOgImage = new URL(ogImage, Astro.site);
-const ogLocale = lang === 'ja' ? 'ja_JP' : 'en_US';
+const ogLocaleMap: Record<Lang, string> = {
+  en: 'en_US',
+  id: 'id_ID',
+  ja: 'ja_JP',
+  zh: 'zh_CN',
+};
+const ogLocale = ogLocaleMap[lang] ?? 'en_US';
+
+const getLocalizedPath = (targetLang: Lang) =>
+  /^\/(en|id|ja|zh)(\/|$)/.test(Astro.url.pathname)
+    ? Astro.url.pathname.replace(/^\/(en|id|ja|zh)(\/|$)/, `/${targetLang}$2`)
+    : `/${targetLang}/`;
 ---
 
 <!DOCTYPE html>
-<html lang={lang}>
+<html lang={lang === 'zh' ? 'zh-Hans' : lang}>
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -34,10 +45,11 @@ const ogLocale = lang === 'ja' ? 'ja_JP' : 'en_US';
   <meta name="author" content="Juhen Fashikha Wildan" />
   <link rel="canonical" href={canonicalURL} />
 
-  <!-- Alternate Hreflang for Bilingual SEO -->
-  <link rel="alternate" hreflang="en" href={new URL('/en/', Astro.site)} />
-  <link rel="alternate" hreflang="ja" href={new URL('/ja/', Astro.site)} />
-  <link rel="alternate" hreflang="x-default" href={new URL('/en/', Astro.site)} />
+  <!-- Alternate Hreflang for Multilingual SEO -->
+  {SUPPORTED_LANGS.map((code) => (
+    <link rel="alternate" hreflang={code} href={new URL(getLocalizedPath(code), Astro.site)} />
+  ))}
+  <link rel="alternate" hreflang="x-default" href={new URL(getLocalizedPath('en'), Astro.site)} />
 
   <!-- OpenGraph (LinkedIn / X / Messaging Cards) -->
   <meta property="og:type" content={ogType} />
@@ -61,6 +73,12 @@ const ogLocale = lang === 'ja' ? 'ja_JP' : 'en_US';
     href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&family=Noto+Sans+JP:wght@400;600;700&family=Space+Grotesk:wght@400;600;700&display=swap"
     rel="stylesheet"
   />
+  {lang === 'zh' && (
+  <link
+    href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;600;700&display=swap"
+    rel="stylesheet"
+  />
+)}`
   <link
     rel="stylesheet"
     href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css"

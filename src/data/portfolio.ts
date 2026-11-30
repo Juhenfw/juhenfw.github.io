@@ -1,4 +1,5 @@
-export type Lang = 'en' | 'ja';
+import type { Lang, Localized } from '../i18n/config';
+export type { Lang };
 
 export interface MindNode {
   id: string;
@@ -58,7 +59,7 @@ export interface PortfolioContent {
   nodes: MindNode[];
 }
 
-export const portfolioData: Record<Lang, PortfolioContent> = {
+export const portfolioData: Localized<PortfolioContent> = {
   en: {
     meta: {
       title: 'Juhen Fashikha Wildan — Product Design Engineer',
@@ -435,6 +436,386 @@ export const portfolioData: Record<Lang, PortfolioContent> = {
         title: '全データ一覧',
         date: 'Index',
         description: 'すべてのプロジェクト・論文・技術ノートを表示。',
+        link: '#',
+      },
+    ],
+  },
+  id: {
+    meta: {
+      title: 'Juhen Fashikha Wildan — Product Design Engineer',
+      description:
+        'Product Design Engineer berbasis di Kyoto, Jepang. Rekayasa lintas disiplin yang mencakup desain rangkaian elektronik, sistem optik, CAD mekanik, serta sistem tertanam dan computer vision.',
+    },
+    ui: {
+      profileBtn: 'PROFIL',
+      allBtn: 'SEMUA',
+      researchBtn: 'RISET',
+      projectsBtn: 'PROYEK',
+      blogBtn: 'LOG TEKNIS',
+      contactBtn: 'KONTAK',
+      shuffleHint: 'KLIK UNTUK ACAK',
+      tapDetail: 'Lihat detail',
+      viewCaseStudy: 'BACA STUDI KASUS →',
+      viewProject: 'LIHAT PROYEK ↗',
+      visitLink: 'BUKA TAUTAN ↗',
+      cvBtn: 'CURRICULUM VITAE',
+      skillMatrixTitle: 'MATRIKS KEAHLIAN',
+      careerTitle: 'REKAM JEJAK KARIER',
+      contactHeading: 'Kirim Pesan',
+      contactSub:
+        'Saya selalu terbuka untuk berdiskusi mengenai integrasi hardware-software, desain optik/mekanik, maupun kolaborasi rekayasa.',
+      sendBtn: 'KIRIM PESAN',
+      dbProjectsTab: 'STUDI KASUS & RISET',
+      dbLogsTab: 'CATATAN TEKNIS',
+    },
+    profile: {
+      name: 'Juhen Fashikha Wildan',
+      role: 'Product Design Engineer • Kyoto, Jepang',
+      location: 'Kyoto, Jepang',
+      bio: 'Product Design Engineer berbasis di Kyoto yang bekerja di seluruh lapisan hardware hingga software—mengintegrasikan desain rangkaian elektronik, sistem optik, CAD mekanik, dan embedded computer vision untuk mengubah konsep rekayasa menjadi produk fisik yang andal.',
+      social: {
+        github: 'https://github.com/juhenfw',
+        linkedin: 'https://linkedin.com/in/juhenfw',
+        email: 'mailto:juhenwildan@gmail.com',
+        twitter: 'https://x.com/juhenfw_',
+        instagram: 'https://www.instagram.com/juhenfw_',
+        scholar: 'https://scholar.google.com/citations?user=7VxM9hwAAAAJ&hl=id',
+        orcid: 'https://orcid.org/0009-0009-9073-4625',
+      },
+      skills: [
+        { name: 'Computer Vision & Embedded AI', level: 92 },
+        { name: 'Rangkaian Elektronik & Firmware (ESP32 / PCB)', level: 85 },
+        { name: 'Sistem Optik & Pencahayaan', level: 82 },
+        { name: 'Desain Mekanik (Inventor / Fusion 360)', level: 80 },
+      ],
+      timeline: [
+        {
+          date: 'November 2026 - Sekarang',
+          title: 'Product Design Engineer (Kyoto, Jepang)',
+          desc: 'Pengembangan produk lintas disiplin yang mengintegrasikan CAD mekanik, perakitan optik, rangkaian elektronik, serta perangkat lunak embedded dan computer vision.',
+        },
+        {
+          date: 'Februari - Agustus 2025',
+          title: 'Magang Process Automation Engineer',
+          desc: 'Yamaha Corporation | PT. Yamaha Musical Products Indonesia — Mengembangkan ROS 2 Follow-Me Tour Robot, analitik pencucian material berbasis YOLOv11s, dan sistem peringatan robot multi-CCTV.',
+        },
+        {
+          date: 'Juni 2025',
+          title: 'Publikasi Jurnal di IJRA (Scopus Q4)',
+          desc: 'Sistem multi-mikrokontroler untuk robot Mecanum dengan mekanisme gripper-shooter.',
+        },
+        {
+          date: 'September 2024 - Januari 2025',
+          title: 'Magang Computer Vision Engineer',
+          desc: 'PT. Adhikara Wiyasa Gani — Pipeline deteksi kode QR industri (Huateng Vision, MindVision SDK) yang dioptimalkan hingga reliabilitas 95% pada 700+ sampel uji.',
+        },
+        {
+          date: 'Februari 2024 - Juli 2024',
+          title: 'Asisten Lab Robotika & AI',
+          desc: 'Universitas Airlangga (UNAIR) — Dukungan purwarupa hardware dan pendampingan sistem tertanam.',
+        },
+      ],
+    },
+    nodes: [
+      {
+        id: 'cs-pianica',
+        type: 'project',
+        title: 'Studi Kasus: Inspeksi Komponen & Kelengkapan',
+        date: '2026',
+        isCaseStudy: true,
+        description:
+          'Pipeline inspeksi berbasis EfficientDet dengan presisi klasifikasi 97% dalam 0,55–0,56 detik per kemasan—jauh di bawah batas lini produksi 2,0 detik.',
+        link: '/id/projects/pianica-inspection',
+      },
+      {
+        id: 'cs-follow-robot',
+        type: 'project',
+        title: 'Studi Kasus: Follow-Me Tour Robot (ROS 2)',
+        date: '2025',
+        isCaseStudy: true,
+        description:
+          'Robot ROS 2 mode ganda pada dua node Raspberry Pi yang memadukan LiDAR, Ultrasonik, dan UWB melalui filter Kalman untuk penghindaran rintangan real-time.',
+        link: '/id/projects/follow-me-robot',
+      },
+      {
+        id: 'cs-washing-analytics',
+        type: 'project',
+        title: 'Studi Kasus: Analitik Pencucian Material',
+        date: '2025',
+        isCaseStudy: true,
+        description:
+          'Pipeline RTSP berbasis YOLOv11s siap produksi dengan pelacakan spasial-temporal, watchdog tahan gangguan, dan pencatatan SQL untuk kontrol kualitas otomatis di lini pabrik.',
+        link: '/id/projects/material-washing-analytics',
+      },
+      {
+        id: 'cs-industrial-qr',
+        type: 'project',
+        title: 'Studi Kasus: Pipeline Visi QR Industri',
+        date: '2025',
+        isCaseStudy: true,
+        description:
+          'Pipeline Huateng Vision & MindVision SDK dengan kalibrasi Tkinter real-time yang mencapai reliabilitas 95% pada 24 konfigurasi optik (700+ sampel).',
+        link: '/id/projects/industrial-qr-pipeline',
+      },
+      {
+        id: 'cs-coaxial-light',
+        type: 'project',
+        title: 'Studi Kasus: Pencahayaan Koaksial & Hardware Visi',
+        date: '2025',
+        isCaseStudy: true,
+        description:
+          'Ruang kerja inspeksi 3D kustom, modul pencahayaan koaksial, dan dudukan kamera yang dirancang di Inventor & Fusion 360 untuk menghilangkan pantulan cahaya.',
+        link: '/id/projects/coaxial-light-housing',
+      },
+      {
+        id: 'cs-rhodamine-sensor',
+        type: 'project',
+        title: 'Studi Kasus: Sensor Optik-Fluida Rhodamine B',
+        date: '2025',
+        isCaseStudy: true,
+        description:
+          'Alternatif spektrofotometer UV-Vis menyeluruh mencakup CAD ruang optik 3D, desain PCB EasyEDA/Proteus, dan analisis mikrokontroler real-time.',
+        link: '/id/projects/rhodamine-b-sensor',
+      },
+      {
+        id: 'exp-kyoto',
+        type: 'experience',
+        title: 'Product Design Engineer',
+        content:
+          'Kyoto, Jepang - Rekayasa produk lintas disiplin mencakup rangkaian elektronik, desain optik, CAD mekanik, serta sistem embedded dan computer vision.',
+        date: 'Nov 2026 - Sekarang',
+      },
+      {
+        id: 'exp-yamaha',
+        type: 'experience',
+        title: 'Magang Process Automation Engineer',
+        content:
+          'PT. Yamaha Musical Products Indonesia - Membangun robotika Follow-Me berbasis ROS 2, analitik pencucian YOLOv11s, dan sistem peringatan multi-CCTV YOLOv8 untuk manufaktur.',
+        date: 'Feb 2025 - Agu 2025',
+      },
+      {
+        id: 'res-ijra',
+        type: 'research',
+        title: 'Sistem Multi-Mikrokontroler untuk Robot Mecanum',
+        content:
+          'Dipublikasikan di IJRA (2025, Scopus Q4 & Sinta 2). Arsitektur multi-MCU terdistribusi untuk robot mobile Mecanum dengan aktuasi gripper-shooter.',
+        link: 'http://doi.org/10.11591/ijra.v14i2.pp181-190',
+        date: 'Juni 2025',
+      },
+      {
+        id: 'res-jatm',
+        type: 'research',
+        title: 'AI & IoT pada Peralatan Pertanian (Tinjauan)',
+        content:
+          'Dipublikasikan di JATM (1.022+ pembacaan artikel penuh). Tinjauan komprehensif mengenai integrasi AI dan telemetri IoT pada peralatan pertanian modern.',
+        link: 'https://doi.org/10.20473/jatm.v2i2.51440',
+        date: 'November 2023',
+      },
+      {
+        id: 'log-multi-esp32',
+        type: 'blog',
+        title: 'Log Teknis: Arsitektur Multi-MCU Mecanum',
+        date: '2025',
+        description:
+          'Catatan dari makalah IJRA (2025) mengenai pemisahan kinematika penggerak dan aktuasi gripper-shooter pada beberapa mikrokontroler.',
+        link: '/id/logs/multi-esp32-architecture',
+      },
+      {
+        id: 'sys-archive',
+        type: 'archive',
+        title: 'Lihat Semua Indeks',
+        date: 'Indeks',
+        description: 'Akses arsip rekayasa lengkap.',
+        link: '#',
+      },
+    ],
+  },
+  zh: {
+    meta: {
+      title: 'Juhen Fashikha Wildan — 产品设计工程师 (京都)',
+      description:
+        '常驻日本京都的产品设计工程师。跨学科工程实践涵盖电路设计、光学系统、机械 CAD 以及嵌入式与计算机视觉。',
+    },
+    ui: {
+      profileBtn: '个人简介',
+      allBtn: '全部',
+      researchBtn: '学术研究',
+      projectsBtn: '项目案例',
+      blogBtn: '工程日志',
+      contactBtn: '联系我',
+      shuffleHint: '点击随机重排',
+      tapDetail: '查看详情',
+      viewCaseStudy: '阅读案例研究 →',
+      viewProject: '查看项目 ↗',
+      visitLink: '访问链接 ↗',
+      cvBtn: '个人简历 / CV',
+      skillMatrixTitle: '专业领域矩阵',
+      careerTitle: '职业履历',
+      contactHeading: '发送消息',
+      contactSub:
+        '欢迎随时就软硬件集成、光学与机械设计或工程合作与我交流。',
+      sendBtn: '发送消息',
+      dbProjectsTab: '案例研究与研究论文',
+      dbLogsTab: '工程日志',
+    },
+    profile: {
+      name: 'Juhen Fashikha Wildan',
+      role: '产品设计工程师 • 日本京都',
+      location: '日本京都',
+      bio: '常驻日本京都的产品设计工程师，深耕全栈软硬件开发——融合电路设计、光学系统、机械 CAD 与嵌入式计算机视觉，将工程构想转化为可靠落地的实体产品。',
+      social: {
+        github: 'https://github.com/juhenfw',
+        linkedin: 'https://linkedin.com/in/juhenfw',
+        email: 'mailto:juhenwildan@gmail.com',
+        twitter: 'https://x.com/juhenfw_',
+        instagram: 'https://www.instagram.com/juhenfw_',
+        scholar: 'https://scholar.google.com/citations?user=7VxM9hwAAAAJ&hl=id',
+        orcid: 'https://orcid.org/0009-0009-9073-4625',
+      },
+      skills: [
+        { name: '计算机视觉与嵌入式 AI', level: 92 },
+        { name: '电路与固件开发 (ESP32 / PCB)', level: 85 },
+        { name: '光学与照明系统设计', level: 82 },
+        { name: '机械结构设计 (Inventor / Fusion 360)', level: 80 },
+      ],
+      timeline: [
+        {
+          date: '2026年11月 - 至今',
+          title: '产品设计工程师（日本京都）',
+          desc: '跨学科产品研发，整合机械 CAD、光学模组、电子电路以及嵌入式/视觉软件。',
+        },
+        {
+          date: '2025年2月 - 2025年8月',
+          title: '工艺自动化工程师实习生',
+          desc: '雅马哈株式会社 | PT. Yamaha Musical Products Indonesia — 部署了 ROS 2 跟随导览机器人、基于 YOLOv11s 的车间清洗分析系统及多路 CCTV 机器人告警系统。',
+        },
+        {
+          date: '2025年6月',
+          title: '于 IJRA 期刊发表论文 (Scopus Q4)',
+          desc: '面向带夹持发射机构麦克纳姆轮机器人的多微控制器系统。',
+        },
+        {
+          date: '2024年9月 - 2025年1月',
+          title: '计算机视觉工程师实习生',
+          desc: 'PT. Adhikara Wiyasa Gani — 工业二维码检测流水线（Huateng Vision / MindVision SDK），经 700+ 样本验证将可靠性优化至 95%。',
+        },
+        {
+          date: '2024年2月 - 2024年7月',
+          title: '机器人与人工智能实验室助教',
+          desc: '艾尔朗加大学 (UNAIR) — 负责硬件原型制作支持与嵌入式系统辅导。',
+        },
+      ],
+    },
+    nodes: [
+      {
+        id: 'cs-pianica',
+        type: 'project',
+        title: '案例研究：零部件与完整性自动检测',
+        date: '2026',
+        isCaseStudy: true,
+        description:
+          '基于 EfficientDet 的检测流水线，分类精确率达 97%，单件耗时 0.55–0.56 秒，远低于 2.0 秒的产线节拍上限。',
+        link: '/zh/projects/pianica-inspection',
+      },
+      {
+        id: 'cs-follow-robot',
+        type: 'project',
+        title: '案例研究：跟随导览机器人 (ROS 2)',
+        date: '2025',
+        isCaseStudy: true,
+        description:
+          '基于双 Raspberry Pi 节点的双模式 ROS 2 机器人，通过卡尔曼滤波融合激光雷达、超声波与 UWB 数据实现实时避障。',
+        link: '/zh/projects/follow-me-robot',
+      },
+      {
+        id: 'cs-washing-analytics',
+        type: 'project',
+        title: '案例研究：物料清洗实时分析系统',
+        date: '2025',
+        isCaseStudy: true,
+        description:
+          '面向产线的 YOLOv11s RTSP 视觉流水线，集成时空追踪、容错看门狗与 SQL 自动记录，实现无人值守车间质检。',
+        link: '/zh/projects/material-washing-analytics',
+      },
+      {
+        id: 'cs-industrial-qr',
+        type: 'project',
+        title: '案例研究：工业二维码视觉检测流水线',
+        date: '2025',
+        isCaseStudy: true,
+        description:
+          '基于 Huateng Vision 与 MindVision SDK 并搭配 Tkinter 实时调参界面，在 24 种光学配置（700+ 样本）下实现 95% 检测可靠性。',
+        link: '/zh/projects/industrial-qr-pipeline',
+      },
+      {
+        id: 'cs-coaxial-light',
+        type: 'project',
+        title: '案例研究：同轴照明与视觉硬件治具',
+        date: '2025',
+        isCaseStudy: true,
+        description:
+          '使用 Inventor 与 Fusion 360 定制 3D 检测工位、同轴照明模组与相机支架，有效消除光学反光干扰。',
+        link: '/zh/projects/coaxial-light-housing',
+      },
+      {
+        id: 'cs-rhodamine-sensor',
+        type: 'project',
+        title: '案例研究：罗丹明 B 光流体浓度传感器',
+        date: '2025',
+        isCaseStudy: true,
+        description:
+          '端到端紫外-可见分光光度计替代方案，涵盖 3D 光学腔体 CAD、EasyEDA/Proteus PCB 设计及微控制器实时分析。',
+        link: '/zh/projects/rhodamine-b-sensor',
+      },
+      {
+        id: 'exp-kyoto',
+        type: 'experience',
+        title: '产品设计工程师',
+        content:
+          '日本京都 - 跨学科产品工程研发，涵盖电子电路、光学设计、机械 CAD 以及嵌入式/计算机视觉系统。',
+        date: '2026年11月 - 至今',
+      },
+      {
+        id: 'exp-yamaha',
+        type: 'experience',
+        title: '工艺自动化工程师实习生',
+        content:
+          'PT. Yamaha Musical Products Indonesia - 构建面向制造车间的 ROS 2 跟随机器人、YOLOv11s 清洗分析及多路 CCTV YOLOv8 告警系统。',
+        date: '2025年2月 - 2025年8月',
+      },
+      {
+        id: 'res-ijra',
+        type: 'research',
+        title: '麦克纳姆轮机器人多微控制器系统',
+        content:
+          '发表于 IJRA 期刊（2025 年，Scopus Q4 & Sinta 2）。面向带夹持发射机构麦克纳姆轮移动机器人的分布式多 MCU 控制架构。',
+        link: 'http://doi.org/10.11591/ijra.v14i2.pp181-190',
+        date: '2025年6月',
+      },
+      {
+        id: 'res-jatm',
+        type: 'research',
+        title: '农业装备中的 AI 与物联网集成（综述）',
+        content:
+          '发表于 JATM 期刊（全文阅读量 1,022+ 次）。全面综述人工智能与物联网遥测技术在现代农业装备中的集成应用。',
+        link: 'https://doi.org/10.20473/jatm.v2i2.51440',
+        date: '2023年11月',
+      },
+      {
+        id: 'log-multi-esp32',
+        type: 'blog',
+        title: '工程日志：多 MCU 麦克纳姆控制架构',
+        date: '2025',
+        description:
+          '基于 IJRA (2025) 论文的工程笔记，记录如何通过多微控制器解耦底盘运动学与夹持发射机构控制。',
+        link: '/zh/logs/multi-esp32-architecture',
+      },
+      {
+        id: 'sys-archive',
+        type: 'archive',
+        title: '查看全部索引',
+        date: '索引',
+        description: '访问完整工程档案库。',
         link: '#',
       },
     ],

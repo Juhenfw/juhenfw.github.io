@@ -1,6 +1,7 @@
 ---
 import BaseLayout from './BaseLayout.astro';
-import type { Lang } from '../data/portfolio';
+import { SUPPORTED_LANGS } from '../i18n/config';
+import type { Lang } from '../i18n/config';
 import '../styles/article.css';
 
 interface Props {
@@ -10,12 +11,31 @@ interface Props {
   category: string;
   date: string;
   readTime?: string;
-  altPath: string;
+  altPath?: string;
   ogImage?: string;
 }
 
-const { title, description, lang, category, date, readTime, altPath, ogImage } = Astro.props;
-const backLabel = lang === 'ja' ? '← メイン画面に戻る' : '← BACK TO ORBIT';
+const { title, description, lang, category, date, readTime, ogImage } = Astro.props;
+
+const backLabels: Record<Lang, string> = {
+  en: '← BACK TO ORBIT',
+  id: '← KEMBALI KE ORBIT',
+  ja: '← メイン画面に戻る',
+  zh: '← 返回主界面',
+};
+const backLabel = backLabels[lang] ?? backLabels.en;
+
+const langLabels: Record<Lang, string> = {
+  en: 'EN',
+  id: 'ID',
+  ja: '日本語',
+  zh: '中文',
+};
+
+const getLangUrl = (targetLang: Lang) =>
+  /^\/(en|id|ja|zh)(\/|$)/.test(Astro.url.pathname)
+    ? Astro.url.pathname.replace(/^\/(en|id|ja|zh)(\/|$)/, `/${targetLang}$2`)
+    : `/${targetLang}/`;
 ---
 
 <BaseLayout
@@ -28,22 +48,19 @@ const backLabel = lang === 'ja' ? '← メイン画面に戻る' : '← BACK TO 
   <header class="article-topbar">
     <a href={`/${lang}/`} class="back-link">{backLabel}</a>
     <nav class="article-lang-switch" aria-label="Language switcher">
+  {SUPPORTED_LANGS.map((code, index) => (
+    <>
+      {index > 0 && <span>|</span>}
       <a
-        href={lang === 'en' ? Astro.url.pathname : altPath}
-        class={lang === 'en' ? 'active' : ''}
-        onclick="localStorage.setItem('preferredLang','en')"
+        href={getLangUrl(code)}
+        class={lang === code ? 'active' : ''}
+        onclick={`localStorage.setItem('preferredLang','${code}')`}
       >
-        EN
+        {langLabels[code]}
       </a>
-      <span>|</span>
-      <a
-        href={lang === 'ja' ? Astro.url.pathname : altPath}
-        class={lang === 'ja' ? 'active' : ''}
-        onclick="localStorage.setItem('preferredLang','ja')"
-      >
-        日本語
-      </a>
-    </nav>
+    </>
+  ))}
+</nav>
   </header>
 
   <main class="article-shell">
@@ -70,7 +87,7 @@ const backLabel = lang === 'ja' ? '← メイン画面に戻る' : '← BACK TO 
   body {
     background: #080b10;
     color: #e2e8f0;
-    font-family: 'Space Grotesk', 'Noto Sans JP', sans-serif;
+    font-family: 'Space Grotesk', 'Noto Sans JP', 'Noto Sans SC', sans-serif;
     margin: 0;
     padding: 0;
     overflow-y: auto !important;

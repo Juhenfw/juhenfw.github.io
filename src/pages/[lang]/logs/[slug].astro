@@ -1,11 +1,10 @@
 ---
 import ArticleLayout from '../../../layouts/ArticleLayout.astro';
 import { engineeringLogs, type EngineeringLogEntry } from '../../../data/logs';
-import type { Lang } from '../../../data/portfolio';
+import { SUPPORTED_LANGS, type Lang } from '../../../i18n/config';
 
 export function getStaticPaths() {
-  const langs: Lang[] = ['en', 'ja'];
-  return langs.flatMap((lang) =>
+  return SUPPORTED_LANGS.flatMap((lang) =>
     engineeringLogs.map((entry) => ({
       params: { lang, slug: entry.slug },
       props: { entry },
@@ -15,16 +14,27 @@ export function getStaticPaths() {
 
 const { lang, slug } = Astro.params as { lang: Lang; slug: string };
 const { entry } = Astro.props as { entry: EngineeringLogEntry };
-const content = entry[lang];
+
+// Otomatis fallback ke 'en' jika versi id/zh di logs.ts belum dibuat
+const content = entry[lang] ?? entry.en;
+
+// Sementara dipertahankan sampai ArticleLayout diupdate ke switcher 4 bahasa
 const altLang: Lang = lang === 'en' ? 'ja' : 'en';
 const altPath = `/${altLang}/logs/${slug}`;
+
+const CATEGORY: Record<Lang, string> = {
+  en: 'ENGINEERING LOG',
+  id: 'CATATAN TEKNIS',
+  ja: '技術ノート',
+  zh: '工程日志',
+};
 ---
 
 <ArticleLayout
   title={content.title}
   description={content.subtitle}
   lang={lang}
-  category={lang === 'ja' ? '技術ノート' : 'ENGINEERING LOG'}
+  category={CATEGORY[lang]}
   date={content.date}
   readTime={content.readTime}
   altPath={altPath}

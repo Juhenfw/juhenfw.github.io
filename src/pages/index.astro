@@ -4,12 +4,26 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta http-equiv="refresh" content="0;url=/en/" />
   <title>Juhen Fashikha Wildan — Product Design Engineer</title>
   <script is:inline>
+    const supported = ['en', 'id', 'ja', 'zh'];
     const pref = localStorage.getItem('preferredLang');
-    window.location.replace(pref === 'ja' ? '/ja/' : '/en/');
+
+    let target = 'en';
+    if (pref && supported.includes(pref)) {
+      target = pref;
+    } else {
+      const browserLang = (navigator.language || '').toLowerCase();
+      if (browserLang.startsWith('ja')) target = 'ja';
+      else if (browserLang.startsWith('id')) target = 'id';
+      else if (browserLang.startsWith('zh')) target = 'zh';
+    }
+
+    window.location.replace(`/${target}/`);
   </script>
+  <noscript>
+    <meta http-equiv="refresh" content="0;url=/en/" />
+  </noscript>
 </head>
 <body style="background:#080B10;color:#94A3B8;font-family:monospace;padding:2rem;">
   Redirecting to <a href="/en/" style="color:#00FFCC;">/en/</a>...

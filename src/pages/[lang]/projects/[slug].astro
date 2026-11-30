@@ -2,11 +2,10 @@
 import ArticleLayout from '../../../layouts/ArticleLayout.astro';
 import ModelViewer3D from '../../../components/ModelViewer3D.astro';
 import { caseStudies, type CaseStudyEntry } from '../../../data/caseStudies';
-import type { Lang } from '../../../data/portfolio';
+import { SUPPORTED_LANGS, type Lang } from '../../../i18n/config';
 
 export function getStaticPaths() {
-  const langs: Lang[] = ['en', 'ja'];
-  return langs.flatMap((lang) =>
+  return SUPPORTED_LANGS.flatMap((lang) =>
     caseStudies.map((entry) => ({
       params: { lang, slug: entry.slug },
       props: { entry },
@@ -16,39 +15,79 @@ export function getStaticPaths() {
 
 const { lang, slug } = Astro.params as { lang: Lang; slug: string };
 const { entry } = Astro.props as { entry: CaseStudyEntry };
-const content = entry[lang];
+
+// Aman dipakai meski id/zh di caseStudies.ts belum diterjemahkan (otomatis fallback ke en)
+const content = entry[lang] ?? entry.en;
+
+// Sementara dipertahankan agar ArticleLayout tidak error sebelum switcher-nya diupdate
 const altLang: Lang = lang === 'en' ? 'ja' : 'en';
 const altPath = `/${altLang}/projects/${slug}`;
 
-const headings =
-  lang === 'ja'
-    ? {
-        problem: '1. 課題と背景 (Problem)',
-        architecture: '2. システム構成・設計 (Architecture)',
-        tradeoffs: '3. 設計トレードオフ (Trade-offs)',
-        results: '4. 成果と検証結果 (Measurable Results)',
-        colDecision: '設計項目',
-        colAlt: '比較案',
-        colChosen: '採用案',
-        colReason: '選定理由',
-      }
-    : {
-        problem: '1. Problem & Constraints',
-        architecture: '2. System Architecture',
-        tradeoffs: '3. Engineering Trade-Offs',
-        results: '4. Measurable Results',
-        colDecision: 'Decision',
-        colAlt: 'Alternative',
-        colChosen: 'Chosen Approach',
-        colReason: 'Rationale',
-      };
+const HEADINGS: Record<Lang, {
+  category: string;
+  problem: string;
+  architecture: string;
+  tradeoffs: string;
+  results: string;
+  colDecision: string;
+  colAlt: string;
+  colChosen: string;
+  colReason: string;
+}> = {
+  en: {
+    category: 'CASE STUDY',
+    problem: '1. Problem & Constraints',
+    architecture: '2. System Architecture',
+    tradeoffs: '3. Engineering Trade-Offs',
+    results: '4. Measurable Results',
+    colDecision: 'Decision',
+    colAlt: 'Alternative',
+    colChosen: 'Chosen Approach',
+    colReason: 'Rationale',
+  },
+  id: {
+    category: 'STUDI KASUS',
+    problem: '1. Permasalahan & Batasan',
+    architecture: '2. Arsitektur Sistem',
+    tradeoffs: '3. Trade-Off Rekayasa',
+    results: '4. Hasil Terukur',
+    colDecision: 'Keputusan',
+    colAlt: 'Alternatif',
+    colChosen: 'Pendekatan Terpilih',
+    colReason: 'Alasan',
+  },
+  ja: {
+    category: 'ケーススタディ',
+    problem: '1. 課題と背景 (Problem)',
+    architecture: '2. システム構成・設計 (Architecture)',
+    tradeoffs: '3. 設計トレードオフ (Trade-offs)',
+    results: '4. 成果と検証結果 (Measurable Results)',
+    colDecision: '設計項目',
+    colAlt: '比較案',
+    colChosen: '採用案',
+    colReason: '選定理由',
+  },
+  zh: {
+    category: '案例研究',
+    problem: '1. 问题与约束条件',
+    architecture: '2. 系统架构设计',
+    tradeoffs: '3. 工程权衡分析',
+    results: '4. 量化成果与验证',
+    colDecision: '设计项',
+    colAlt: '备选方案',
+    colChosen: '采用方案',
+    colReason: '选型理由',
+  },
+};
+
+const headings = HEADINGS[lang];
 ---
 
 <ArticleLayout
   title={content.title}
   description={content.subtitle}
   lang={lang}
-  category={lang === 'ja' ? 'ケーススタディ' : 'CASE STUDY'}
+  category={headings.category}
   date={content.date}
   readTime={content.readTime}
   altPath={altPath}

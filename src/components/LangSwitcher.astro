@@ -1,0 +1,64 @@
+---
+import { LANGUAGES, SUPPORTED_LANGS, type Lang } from '../i18n/config';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const currentPath = Astro.url.pathname;
+
+function getLangUrl(targetLang: Lang) {
+  if (/^\/(en|id|ja|zh)(\/|$)/.test(currentPath)) {
+    return currentPath.replace(/^\/(en|id|ja|zh)(\/|$)/, `/${targetLang}$2`);
+  }
+  return `/${targetLang}/`;
+}
+---
+
+<nav class="lang-switcher" aria-label="Language switcher">
+  {SUPPORTED_LANGS.map((code) => (
+    <a
+      href={getLangUrl(code)}
+      class:list={['lang-btn', { active: code === lang }]}
+      aria-current={code === lang ? 'page' : undefined}
+      title={LANGUAGES[code].name}
+    >
+      {LANGUAGES[code].label}
+    </a>
+  ))}
+</nav>
+
+<style>
+  .lang-switcher {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.25rem;
+    padding: 0.2rem;
+    border-radius: 999px;
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    background: rgba(10, 15, 24, 0.65);
+    backdrop-filter: blur(8px);
+  }
+
+  .lang-btn {
+    padding: 0.25rem 0.55rem;
+    border-radius: 999px;
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    color: rgba(255, 255, 255, 0.65);
+    text-decoration: none;
+    transition: color 0.2s ease, background 0.2s ease;
+  }
+
+  .lang-btn:hover {
+    color: #ffffff;
+  }
+
+  .lang-btn.active {
+    background: rgba(0, 255, 204, 0.16);
+    color: #00ffcc;
+    border: 1px solid rgba(0, 255, 204, 0.4);
+  }
+</style>

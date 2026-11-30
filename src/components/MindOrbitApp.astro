@@ -1,5 +1,6 @@
 ---
-import { portfolioData, type Lang } from '../data/portfolio';
+import { portfolioData } from '../data/portfolio';
+import { SUPPORTED_LANGS, type Lang } from '../i18n/config';
 import '../styles/global.css';
 
 interface Props {
@@ -7,15 +8,37 @@ interface Props {
 }
 
 const { lang } = Astro.props;
-const data = portfolioData[lang];
+const data = portfolioData[lang] ?? portfolioData.en;
+
+const langLabels: Record<Lang, string> = {
+  en: 'EN',
+  id: 'ID',
+  ja: '日本語',
+  zh: '中文',
+};
 ---
 
-<!-- Bilingual Switcher -->
+<!-- Multilingual Switcher -->
 <nav class="lang-switcher" aria-label="Language switcher">
-  <a href="/en/" class={lang === 'en' ? 'active' : ''} onclick="localStorage.setItem('preferredLang','en')">EN</a>
-  <span style="color: #475569;">|</span>
-  <a href="/ja/" class={lang === 'ja' ? 'active' : ''} onclick="localStorage.setItem('preferredLang','ja')">日本語</a>
+  {SUPPORTED_LANGS.map((code, index) => (
+    <>
+      {index > 0 && <span style="color: #475569;">|</span>}
+      <a
+        href={`/${code}/`}
+        class={lang === code ? 'active' : ''}
+        onclick={`localStorage.setItem('preferredLang','${code}')`}
+      >
+        {langLabels[code]}
+      </a>
+    </>
+  ))}
 </nav>
+
+---
+
+Setelah ketiga file disimpan, jalankan `npm run dev` dan coba klik pergantian **`EN | ID | 日本語 | 中文`** di halaman utama maupun halaman artikel.
+
+*(Catatan kecil: cek juga file `src/pages/index.astro` jika di dalamnya ada script auto-redirect memakai `localStorage.getItem('preferredLang')`—mau sekalian kita cek supaya otomatis mendeteksi bahasa `id` dan `zh` juga?)*
 
 <!-- Boot Screen (skipped automatically after first visit in session) -->
 <div id="boot-screen" aria-hidden="true">

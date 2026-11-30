@@ -24,6 +24,8 @@ export interface CaseStudyEntry {
   slug: string;
   en: CaseStudyContent;
   ja: CaseStudyContent;
+  id?: CaseStudyContent;
+  zh?: CaseStudyContent;
 }
 
 export const caseStudies: CaseStudyEntry[] = [
@@ -108,6 +110,88 @@ export const caseStudies: CaseStudyEntry[] = [
         results: [
           '検証評価において分類適合率97%を達成。',
           '1パッケージあたり0.55〜0.56秒の処理時間を実現し、2.0秒の運用上限に対して約3.5倍以上の余裕を確保しました。',
+        ],
+      },
+    },
+    id: {
+      title: 'Deteksi Komponen Otomatis & Inspeksi Kelengkapan',
+      subtitle:
+        'Sistem visi industri berbasis EfficientDet untuk memverifikasi kelengkapan komponen dan mendeteksi cacat pada lini produksi alat musik berkecepatan tinggi.',
+      date: '2026',
+      readTime: '5 menit baca',
+      metrics: [
+        { value: '97%', label: 'Presisi Klasifikasi' },
+        { value: '0,55–0,56 dtk', label: 'Latensi per Kemasan' },
+        { value: '< 2,0 dtk', label: 'Batas Tact-Time Lini' },
+      ],
+      techStack: ['Python', 'PyTorch', 'EfficientDet', 'OpenCV', 'Alur Anotasi Kustom'],
+      sections: {
+        problem: [
+          'Inspeksi kelengkapan dan cacat secara manual pada lini pengemasan alat musik menimbulkan hambatan alur kerja serta keputusan lulus/gagal yang tidak konsisten antar-shift.',
+          'Agar dapat terintegrasi ke lini produksi berkecepatan tinggi tanpa menghambat throughput, sistem inspeksi harus menyelesaikan inferensi jauh di bawah batas operasional ketat 2,0 detik per kemasan.',
+        ],
+        architecture: [
+          'Mengintegrasikan masukan operasional dari pemangku kepentingan lini produksi langsung ke alur pengumpulan data dan anotasi kustom, dengan validasi dataset ketat sebelum pelatihan model.',
+          'Merancang dan mengoptimalkan pipeline deteksi serta klasifikasi kelengkapan berbasis EfficientDet untuk memverifikasi setiap komponen wajib per kemasan secara real-time.',
+        ],
+        tradeoffs: [
+          {
+            decision: 'Arsitektur Model',
+            optionA: 'Detektor dua tahap berukuran berat (Faster R-CNN)',
+            chosen: 'EfficientDet',
+            rationale: 'Menyeimbangkan akurasi klasifikasi multi-komponen dengan anggaran latensi sub-detik yang jauh di bawah batas lini 2,0 detik.',
+          },
+          {
+            decision: 'Strategi Akurasi',
+            optionA: 'Model lebih besar & post-processing berat',
+            chosen: 'Validasi dataset berbasis arahan pemangku kepentingan',
+            rationale: 'Menghilangkan noise label dan ambiguitas kasus tepi sejak hulu menghasilkan presisi lapangan lebih tinggi tanpa menambah beban inferensi.',
+          },
+        ],
+        results: [
+          'Mencapai presisi klasifikasi 97% pada seluruh batch validasi produksi.',
+          'Menghasilkan latensi real-time 0,55–0,56 detik per kemasan—hampir 4× lebih cepat dari batas operasional 2,0 detik.',
+        ],
+      },
+    },
+    zh: {
+      title: '自动化零部件检测与完整性检验系统',
+      subtitle:
+        '面向高速乐器生产线的基于 EfficientDet 的工业视觉系统，用于核验零部件完整性并检测缺陷。',
+      date: '2026',
+      readTime: '约 5 分钟阅读',
+      metrics: [
+        { value: '97%', label: '分类精确率' },
+        { value: '0.55–0.56 秒', label: '单件处理延迟' },
+        { value: '< 2.0 秒', label: '产线节拍上限' },
+      ],
+      techStack: ['Python', 'PyTorch', 'EfficientDet', 'OpenCV', '定制标注验证流程'],
+      sections: {
+        problem: [
+          '乐器包装线上的纯人工完整性与缺陷检验容易造成产能瓶颈，且不同班次之间的合格/不合格判定标准难以保持一致。',
+          '为了在不降低产线节拍的前提下接入实时高速生产线，检测系统必须在严苛的单件 2.0 秒运行上限内完成推理。',
+        ],
+        architecture: [
+          '将产线相关方的现场运行反馈直接融入定制化的数据采集与标注流程，并在模型训练前执行严格的数据集质量校验。',
+          '设计并优化了基于 EfficientDet 的检测与完整性分类流水线，实时核验每个包装中所有必需零部件的齐全状态。',
+        ],
+        tradeoffs: [
+          {
+            decision: '模型架构选型',
+            optionA: '重型两阶段检测器 (Faster R-CNN)',
+            chosen: 'EfficientDet',
+            rationale: '在多零部件分类精度与亚秒级推理延迟之间取得平衡，远低于 2.0 秒的产线节拍上限。',
+          },
+          {
+            decision: '精度提升策略',
+            optionA: '更大规模模型与复杂后处理',
+            chosen: '以现场需求为导向的数据集预验证',
+            rationale: '在训练上游消除标注噪声与边界案例歧义，在不增加推理开销的前提下获得了更高的现场精确率。',
+          },
+        ],
+        results: [
+          '在产线验证批次中实现 97% 的分类精确率。',
+          '单件实时处理延迟仅 0.55–0.56 秒，接近 2.0 秒运行上限的 4 倍速度余量。',
         ],
       },
     },
@@ -206,6 +290,98 @@ export const caseStudies: CaseStudyEntry[] = [
         ],
       },
     },
+    id: {
+      title: 'Follow-Me Tour Robot (Dual-Node ROS 2)',
+      subtitle:
+        'Robot pengikut manusia otonom ROS 2 mode ganda yang diterapkan di PT. Yamaha Musical Products Indonesia dengan fusi sensor LiDAR, Ultrasonik, dan UWB berbasis filter Kalman.',
+      date: '2025',
+      readTime: '5 menit baca',
+      metrics: [
+        { value: 'ROS 2', label: 'Stack Kontrol Mode Ganda' },
+        { value: '2× RPi', label: 'Node Komputasi Terdistribusi' },
+        { value: '3-Sensor', label: 'LiDAR + Ultrasonik + UWB' },
+      ],
+      techStack: ['ROS 2', 'Raspberry Pi (Dual Node)', 'Kalman Filter', 'LiDAR', 'Ultrasonik', 'UWB', 'C++ / Python'],
+      model3d: {
+        src: '/models/follow-me-robot.glb',
+        alt: 'Model CAD 3D dari Follow-Me Tour Robot',
+        caption: 'Perakitan CAD 3D Interaktif — Seret untuk memutar, gulir untuk memperbesar',
+      },
+      sections: {
+        problem: [
+          'Operasional tur pabrik membutuhkan platform mobile yang mampu mengikuti pemandu di lorong aktif sambil bermanuver aman menghindari perlengkapan statis maupun pekerja yang melintas.',
+          'Pelacakan dengan satu jenis sensor saja rentan gagal di lingkungan pabrik yang ramai—UWB saja tidak mengenali geometri rintangan, sedangkan LiDAR saja kesulitan mempertahankan identitas target saat orang lain melintas.',
+        ],
+        architecture: [
+          'Menerapkan stack kontrol ROS 2 mode ganda di dua node Raspberry Pi, mendukung perpindahan mulus antara kendali manual joystick PS3 dan mode mengikuti manusia secara otonom.',
+          'Mengimplementasikan estimasi status berbasis filter Kalman yang menggabungkan pengukuran jarak target Ultra-Wideband (UWB) dengan deteksi rintangan LiDAR dan ultrasonik untuk penghindaran rintangan statis maupun dinamis secara real-time.',
+        ],
+        tradeoffs: [
+          {
+            decision: 'Penginderaan Target & Rintangan',
+            optionA: 'Pelacakan hanya dengan LiDAR atau kamera',
+            chosen: 'Fusi UWB + LiDAR + Ultrasonik (Kalman Filter)',
+            rationale: 'UWB mengunci posisi pemandu secara andal meski terhalang, sementara lapisan LiDAR dan ultrasonik menjaga keamanan rintangan 360° dan jarak dekat.',
+          },
+          {
+            decision: 'Topologi Komputasi & Kontrol',
+            optionA: 'Monolit pada satu papan komputasi',
+            chosen: 'Dual node Raspberry Pi ROS 2 + override PS3',
+            rationale: 'Memisahkan pemrosesan persepsi dan kontrol gerak mengurangi perebutan sumber daya komputasi, sementara kendali PS3 instan memberi cadangan manual yang aman saat tur berlangsung.',
+          },
+        ],
+        results: [
+          'Berhasil diterapkan untuk operasional tur pabrik langsung di PT. Yamaha Musical Products Indonesia.',
+          'Membuktikan kemampuan mengikuti manusia secara otonom real-time dengan penghindaran mulus terhadap struktur statis maupun pejalan kaki dinamis.',
+        ],
+      },
+    },
+    zh: {
+      title: '跟随导览机器人 (双节点 ROS 2)',
+      subtitle:
+        '部署于 PT. Yamaha Musical Products Indonesia 的双模式 ROS 2 自主人员跟随机器人，采用卡尔曼滤波融合激光雷达、超声波与 UWB 传感器数据。',
+      date: '2025',
+      readTime: '约 5 分钟阅读',
+      metrics: [
+        { value: 'ROS 2', label: '双模式控制栈' },
+        { value: '2× RPi', label: '分布式计算节点' },
+        { value: '三传感器融合', label: 'LiDAR + 超声波 + UWB' },
+      ],
+      techStack: ['ROS 2', 'Raspberry Pi (双节点)', '卡尔曼滤波', 'LiDAR', '超声波传感器', 'UWB', 'C++ / Python'],
+      model3d: {
+        src: '/models/follow-me-robot.glb',
+        alt: '跟随导览机器人 3D CAD 模型',
+        caption: '交互式 3D CAD 装配体 — 拖动旋转，滚轮缩放',
+      },
+      sections: {
+        problem: [
+          '工厂参观导览需要一台能够在运行中的车间通道内追踪指定讲解员，同时安全绕过固定设备与走动人员的移动机器人平台。',
+          '单一传感器追踪在人员密集的工厂环境中表现不佳——仅靠 UWB 缺乏障碍物几何信息，而仅靠激光雷达在旁人穿行时容易丢失目标身份。',
+        ],
+        architecture: [
+          '在两台 Raspberry Pi 节点上部署了双模式 ROS 2 控制栈，支持在 PS3 手柄人工遥控与自主人员跟随之间无缝切换。',
+          '实现了基于卡尔曼滤波的状态估计，将超宽带 (UWB) 目标测距与激光雷达、超声波障碍物检测相融合，实现面向静态与动态障碍物的平滑实时避障。',
+        ],
+        tradeoffs: [
+          {
+            decision: '目标与障碍物感知方案',
+            optionA: '纯激光雷达或纯视觉追踪',
+            chosen: 'UWB + LiDAR + 超声波融合（卡尔曼滤波）',
+            rationale: 'UWB 在存在遮挡时依然能可靠锁定讲解员，而激光雷达与超声波层则保障 360° 及近距离障碍物避让安全。',
+          },
+          {
+            decision: '计算与控制拓扑',
+            optionA: '单板集中式架构',
+            chosen: '双 Raspberry Pi ROS 2 节点 + PS3 人工接管',
+            rationale: '将感知与运动控制分离有效降低了算力竞争，同时实时 PS3 手柄接管为现场导览提供了安全的人工兜底机制。',
+          },
+        ],
+        results: [
+          '成功部署于 PT. Yamaha Musical Products Indonesia 的现场工厂导览任务。',
+          '验证了在静态设施与动态行人共存环境下的实时自主人员跟随与平滑避障能力。',
+        ],
+      },
+    },
   },
   {
     slug: 'coaxial-light-housing',
@@ -298,6 +474,98 @@ export const caseStudies: CaseStudyEntry[] = [
         results: [
           '光沢検査対象における光学反射ノイズを効果的に排除。',
           '安定した撮像条件を機械的に固定したことで、後段のOpenCV検出アルゴリズムの認識精度を向上させました。',
+        ],
+      },
+    },
+    id: {
+      title: 'Hardware Visi Industri & Housing Pencahayaan Koaksial',
+      subtitle:
+        'Enklosur mekanik 3D kustom, modul pencahayaan koaksial, dan dudukan kamera yang dirancang di Autodesk Inventor & Fusion 360 untuk menghilangkan silau optik pada inspeksi otomatis.',
+      date: '2025',
+      readTime: '4 menit baca',
+      metrics: [
+        { value: 'CAD 3D', label: 'Inventor & Fusion 360' },
+        { value: 'Koaksial', label: 'Jalur Optik Anti-Silau' },
+        { value: 'OpenCV', label: 'Target Visi Hilir' },
+      ],
+      techStack: ['Autodesk Inventor', 'Fusion 360', 'Pencahayaan Koaksial', 'Fixture Dudukan Kamera', 'OpenCV', 'Purwarupa 3D'],
+      model3d: {
+        src: '/models/coaxial-light.glb',
+        alt: 'Model CAD 3D dari Housing Pencahayaan Koaksial',
+        caption: 'Housing CAD 3D Interaktif — Diekspor dari Autodesk Inventor (.glb)',
+      },
+      sections: {
+        problem: [
+          'Pipeline inspeksi OpenCV otomatis sering gagal pada permukaan industri yang mengilap atau datar akibat pantulan spekular tak terkendali dan geometri kamera-ke-objek yang tidak konsisten.',
+          'Perangkat dudukan standar dan lampu siap pakai tidak memiliki kekompakan mekanik maupun keselarasan optik yang dibutuhkan di ruang kerja inspeksi yang sempit.',
+        ],
+        architecture: [
+          'Memodelkan ruang kerja inspeksi otomatis 3D secara utuh di Autodesk Inventor dan Fusion 360 untuk memverifikasi jarak fokus, ruang bebas bidang pandang (FOV), dan ergonomi fixture sebelum fabrikasi.',
+          'Merancang housing mekanik kustom untuk modul lampu koaksial serta dudukan kamera kaku yang menyelaraskan pencahayaan searah sumbu optik, meredam artefak pantulan sebelum citra masuk ke OpenCV.',
+        ],
+        tradeoffs: [
+          {
+            decision: 'Mitigasi Pantulan Cahaya',
+            optionA: 'Thresholding perangkat lunak & glare masking',
+            chosen: 'Geometri housing pencahayaan koaksial kustom',
+            rationale: 'Memperbaiki kontras optik secara mekanis mencegah hilangnya informasi akibat piksel jenuh yang tidak bisa dipulihkan oleh filter software.',
+          },
+          {
+            decision: 'Validasi Ruang Kerja',
+            optionA: 'Uji coba bracket fisik secara trial-and-error',
+            chosen: 'Perakitan CAD 3D ruang kerja & dudukan menyeluruh',
+            rationale: 'Memvalidasi tinggi fokus dan sudut pencahayaan di Inventor/Fusion 360 meminimalkan pengerjaan ulang fabrikasi dan mengunci konsistensi posisi kamera.',
+          },
+        ],
+        results: [
+          'Menghilangkan pantulan permukaan yang mengganggu pada target inspeksi reflektif.',
+          'Meningkatkan stabilitas fitur dan akurasi deteksi pada pipeline OpenCV hilir melalui keselarasan optik dan mekanik yang konsisten.',
+        ],
+      },
+    },
+    zh: {
+      title: '工业视觉硬件治具与同轴照明外壳设计',
+      subtitle:
+        '使用 Autodesk Inventor 与 Fusion 360 定制开发的 3D 机械外壳、同轴照明模组与相机支架，用于消除自动化检测中的光学眩光。',
+      date: '2025',
+      readTime: '约 4 分钟阅读',
+      metrics: [
+        { value: '3D CAD', label: 'Inventor 与 Fusion 360' },
+        { value: '同轴照明', label: '抗眩光光路设计' },
+        { value: 'OpenCV', label: '下游视觉检测目标' },
+      ],
+      techStack: ['Autodesk Inventor', 'Fusion 360', '同轴照明', '相机安装治具', 'OpenCV', '3D 原型设计'],
+      model3d: {
+        src: '/models/coaxial-light.glb',
+        alt: '同轴照明外壳 3D CAD 模型',
+        caption: '交互式 3D CAD 外壳模型 — 由 Autodesk Inventor 导出 (.glb)',
+      },
+      sections: {
+        problem: [
+          '在面对反光或平整的工业工件表面时，自动化 OpenCV 检测流水线常因不受控的镜面反射以及相机与工件间几何位置不一致而失效。',
+          '标准安装件与市售通用光源在结构紧凑度与光轴对准精度上均无法满足狭小检测工位的需求。',
+        ],
+        architecture: [
+          '在 Autodesk Inventor 和 Fusion 360 中对完整的 3D 自动检测工位进行建模，在加工制造前预先验证工作焦距、视场角净空以及治具人机工程学。',
+          '为同轴光源模组与高刚性相机支架设计了定制机械外壳，使照明光线与相机光轴精准重合，在图像进入 OpenCV 之前即从源头抑制反光伪影。',
+        ],
+        tradeoffs: [
+          {
+            decision: '反光抑制方案',
+            optionA: '软件阈值分割与眩光掩膜处理',
+            chosen: '定制同轴照明外壳光学结构',
+            rationale: '通过光学与机械手段提升成像对比度，可避免像素过曝导致的信息丢失——这是后期软件滤波无法恢复的。',
+          },
+          {
+            decision: '工位验证流程',
+            optionA: '实物支架反复试错调整',
+            chosen: '全工位与支架 3D CAD 装配验证',
+            rationale: '在 Inventor/Fusion 360 中提前锁定焦距高度与照明角度，大幅减少加工返工并确保相机定位的可重复性。',
+          },
+        ],
+        results: [
+          '有效消除了高反光检测目标表面的干扰性反射。',
+          '凭借可重复的光学与机械对准精度，显著提升了下游 OpenCV 检测流水线的特征稳定性与识别准确率。',
         ],
       },
     },

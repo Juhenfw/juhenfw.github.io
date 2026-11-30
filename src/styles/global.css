@@ -45,7 +45,7 @@ body {
     /* Ditambahkan efek studio lighting radial */
     background: radial-gradient(circle at center, #0F172A 0%, var(--bg-color) 100%);
     color: #F1F5F9; /* Off-white agar mata tidak silau */
-    font-family: 'Space Grotesk', sans-serif;
+    font-family: 'Space Grotesk', 'Noto Sans JP', 'Noto Sans SC', sans-serif;
     overflow: hidden; /* No scrollbars */
     width: 100vw;
     height: 100vh;
@@ -255,7 +255,7 @@ body {
     background: transparent;
     border: none;
     color: #94A3B8;
-    font-family: 'Space Grotesk', sans-serif;
+    font-family: 'Space Grotesk', 'Noto Sans JP', 'Noto Sans SC', sans-serif;
     font-size: 0.75rem;
     font-weight: 600;
     padding: 8px 12px;
