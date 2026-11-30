@@ -109,7 +109,7 @@ export const portfolioData: Record<Lang, PortfolioContent> = {
       ],
       timeline: [
         {
-          date: 'Late 2025 - Present',
+          date: 'November 2026 - Present',
           title: 'Product Design Engineer (Kyoto, Japan)',
           desc: 'Cross-disciplinary product development integrating mechanical CAD, optical assemblies, electronic circuits, and embedded/vision software.',
         },
@@ -202,7 +202,7 @@ export const portfolioData: Record<Lang, PortfolioContent> = {
         title: 'Product Design Engineer',
         content:
           'Kyoto, Japan - Cross-disciplinary product engineering spanning electronic circuits, optical design, mechanical CAD, and embedded/computer vision systems.',
-        date: '2025 - Present',
+        date: 'Nov 2026 - Present',
       },
       {
         id: 'exp-yamaha',
@@ -299,7 +299,7 @@ export const portfolioData: Record<Lang, PortfolioContent> = {
       ],
       timeline: [
         {
-          date: '2025年後半 - 現在',
+          date: '2026年11月 - 現在',
           title: 'プロダクトデザインエンジニア（京都市）',
           desc: '機械CAD・光学ユニット・電子回路・組込み/画像処理ソフトウェアを統合した分野横断型の製品設計開発。',
         },
@@ -392,7 +392,7 @@ export const portfolioData: Record<Lang, PortfolioContent> = {
         title: 'プロダクトデザインエンジニア',
         content:
           '京都市・日本 - 電子回路・光学系・機械CAD・組込み/画像処理を統合する分野横断型の製品設計開発に従事。',
-        date: '2025 - 現在',
+        date: '2026年11月 - 現在',
       },
       {
         id: 'exp-yamaha',
