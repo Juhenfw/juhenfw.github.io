@@ -1,0 +1,250 @@
+---
+import BaseLayout from './BaseLayout.astro';
+import type { Lang } from '../data/portfolio';
+import '../styles/article.css';
+
+interface Props {
+  title: string;
+  description: string;
+  lang: Lang;
+  category: string;
+  date: string;
+  readTime?: string;
+  altPath: string;
+  ogImage?: string;
+}
+
+const { title, description, lang, category, date, readTime, altPath, ogImage } = Astro.props;
+const backLabel = lang === 'ja' ? '← メイン画面に戻る' : '← BACK TO ORBIT';
+---
+
+<BaseLayout
+  title={`${title} | Juhen Fashikha Wildan`}
+  description={description}
+  lang={lang}
+  ogType="article"
+  ogImage={ogImage}
+>
+  <header class="article-topbar">
+    <a href={`/${lang}/`} class="back-link">{backLabel}</a>
+    <nav class="article-lang-switch" aria-label="Language switcher">
+      <a
+        href={lang === 'en' ? Astro.url.pathname : altPath}
+        class={lang === 'en' ? 'active' : ''}
+        onclick="localStorage.setItem('preferredLang','en')"
+      >
+        EN
+      </a>
+      <span>|</span>
+      <a
+        href={lang === 'ja' ? Astro.url.pathname : altPath}
+        class={lang === 'ja' ? 'active' : ''}
+        onclick="localStorage.setItem('preferredLang','ja')"
+      >
+        日本語
+      </a>
+    </nav>
+  </header>
+
+  <main class="article-shell">
+    <div class="article-meta-row">
+      <span class="meta-badge">{category}</span>
+      <span class="meta-date">{date}</span>
+      {readTime && <span class="meta-date">• {readTime}</span>}
+    </div>
+
+    <h1 class="article-main-title">{title}</h1>
+    <p class="article-lead">{description}</p>
+
+    <article class="article-body">
+      <slot />
+    </article>
+
+    <footer class="article-footer">
+      <a href={`/${lang}/`} class="back-link">{backLabel}</a>
+    </footer>
+  </main>
+</BaseLayout>
+
+<style is:global>
+  body {
+    background: #080b10;
+    color: #e2e8f0;
+    font-family: 'Space Grotesk', 'Noto Sans JP', sans-serif;
+    margin: 0;
+    padding: 0;
+    overflow-y: auto !important;
+    height: auto !important;
+  }
+
+  .article-topbar {
+    max-width: 860px;
+    margin: 0 auto;
+    padding: 24px 20px 12px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .back-link {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.85rem;
+    color: #00ffcc;
+    text-decoration: none;
+    letter-spacing: 0.5px;
+  }
+  .back-link:hover {
+    text-decoration: underline;
+  }
+
+  .article-lang-switch {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.78rem;
+    background: rgba(15, 23, 42, 0.85);
+    padding: 6px 12px;
+    border-radius: 24px;
+    border: 1px solid rgba(0, 255, 204, 0.2);
+  }
+  .article-lang-switch a {
+    color: #94a3b8;
+    text-decoration: none;
+    padding: 3px 8px;
+    border-radius: 16px;
+    font-weight: 700;
+  }
+  .article-lang-switch a.active {
+    background: #00ffcc;
+    color: #080b10;
+  }
+
+  .article-shell {
+    max-width: 860px;
+    margin: 24px auto 80px;
+    padding: 0 20px;
+  }
+
+  .article-meta-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.8rem;
+    margin-bottom: 14px;
+  }
+  .meta-badge {
+    color: #00ffcc;
+    background: rgba(0, 255, 204, 0.12);
+    border: 1px solid rgba(0, 255, 204, 0.3);
+    padding: 4px 10px;
+    border-radius: 6px;
+    text-transform: uppercase;
+  }
+  .meta-date {
+    color: #94a3b8;
+  }
+
+  .article-main-title {
+    font-size: clamp(1.8rem, 4vw, 2.6rem);
+    line-height: 1.2;
+    color: #f8fafc;
+    margin: 0 0 14px;
+  }
+
+  .article-lead {
+    font-size: 1.08rem;
+    line-height: 1.65;
+    color: #94a3b8;
+    margin: 0 0 28px;
+    border-bottom: 1px solid rgba(148, 163, 184, 0.2);
+    padding-bottom: 24px;
+  }
+
+  .metrics-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+    gap: 14px;
+    margin: 0 0 32px;
+  }
+  .metric-card {
+    background: rgba(15, 23, 42, 0.75);
+    border: 1px solid rgba(148, 163, 184, 0.18);
+    border-top: 2px solid #00ffcc;
+    border-radius: 10px;
+    padding: 16px;
+  }
+  .metric-value {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 1.45rem;
+    font-weight: 700;
+    color: #00ffcc;
+    display: block;
+  }
+  .metric-label {
+    font-size: 0.82rem;
+    color: #94a3b8;
+    margin-top: 4px;
+    display: block;
+  }
+
+  .article-body h2 {
+    font-size: 1.35rem;
+    color: #f8fafc;
+    margin: 2.2rem 0 0.8rem;
+    padding-left: 12px;
+    border-left: 3px solid #00ffcc;
+  }
+  .article-body p,
+  .article-body li {
+    color: #cbd5e1;
+    line-height: 1.75;
+    font-size: 1rem;
+  }
+  .article-body ul {
+    padding-left: 1.25rem;
+  }
+
+  .tech-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 1rem 0 2rem;
+  }
+  .tech-chip {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.78rem;
+    color: #e2e8f0;
+    background: rgba(30, 41, 59, 0.9);
+    border: 1px solid rgba(148, 163, 184, 0.25);
+    padding: 5px 10px;
+    border-radius: 6px;
+  }
+
+  .tradeoff-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 1.2rem 0 2rem;
+    font-size: 0.92rem;
+  }
+  .tradeoff-table th,
+  .tradeoff-table td {
+    text-align: left;
+    padding: 12px 14px;
+    border-bottom: 1px solid rgba(148, 163, 184, 0.18);
+  }
+  .tradeoff-table th {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.8rem;
+    color: #00ffcc;
+    background: rgba(15, 23, 42, 0.8);
+  }
+
+  .article-footer {
+    margin-top: 48px;
+    padding-top: 24px;
+    border-top: 1px solid rgba(148, 163, 184, 0.2);
+  }
+</style>

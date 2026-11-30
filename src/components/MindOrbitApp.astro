@@ -1,0 +1,561 @@
+---
+import { portfolioData, type Lang } from '../data/portfolio';
+import '../styles/global.css';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const data = portfolioData[lang];
+---
+
+<!-- Bilingual Switcher -->
+<nav class="lang-switcher" aria-label="Language switcher">
+  <a href="/en/" class={lang === 'en' ? 'active' : ''} onclick="localStorage.setItem('preferredLang','en')">EN</a>
+  <span style="color: #475569;">|</span>
+  <a href="/ja/" class={lang === 'ja' ? 'active' : ''} onclick="localStorage.setItem('preferredLang','ja')">日本語</a>
+</nav>
+
+<!-- Boot Screen (skipped automatically after first visit in session) -->
+<div id="boot-screen" aria-hidden="true">
+  <div class="terminal-loader">
+    <div class="terminal-header">
+      <span class="status-dot"></span> SYSTEM INITIALIZATION
+    </div>
+    <div id="terminal-text"></div>
+    <div class="progress-line"></div>
+  </div>
+</div>
+
+<!-- Archive Window -->
+<div id="archive-window" class="virtual-window" role="dialog" aria-modal="true" aria-labelledby="archive-window-title">
+  <div class="window-header">
+    <span id="archive-window-title">SYSTEM DATABASE</span>
+    <button class="win-close" onclick="closeArchive()" aria-label="Close database window">&times;</button>
+  </div>
+
+  <div class="window-tabs" role="tablist" aria-label="Archive category">
+    <button class="tab-btn active" role="tab" aria-selected="true" onclick="switchArchiveTab('project')">
+      {data.ui.dbProjectsTab}
+    </button>
+    <button class="tab-btn" role="tab" aria-selected="false" onclick="switchArchiveTab('blog')">
+      {data.ui.dbLogsTab}
+    </button>
+  </div>
+
+  <div class="window-content" style="display: block;">
+    <div class="table-responsive">
+      <table class="archive-table">
+        <thead>
+          <tr>
+            <th width="15%">YEAR</th>
+            <th width="50%">TITLE</th>
+            <th width="20%">TYPE</th>
+            <th width="15%">LINK</th>
+          </tr>
+        </thead>
+        <tbody id="archive-list-body"></tbody>
+      </table>
+    </div>
+    <div id="empty-state" style="display:none;">// DATA NOT FOUND</div>
+  </div>
+</div>
+
+<div id="ui-layer"></div>
+
+<!-- Bottom Command Dock -->
+<div id="filter-dock" role="navigation" aria-label="Main filters and actions">
+  <button class="filter-btn" onclick="openWindow('about')">{data.ui.profileBtn}</button>
+  <div class="dock-separator"></div>
+  <button class="filter-btn active" onclick="filterMind('all')">{data.ui.allBtn}</button>
+  <button class="filter-btn" onclick="filterMind('research')">{data.ui.researchBtn}</button>
+  <button class="filter-btn" onclick="filterMind('project')">{data.ui.projectsBtn}</button>
+  <button class="filter-btn" onclick="filterMind('blog')">{data.ui.blogBtn}</button>
+  <div class="dock-separator"></div>
+  <button class="filter-btn" onclick="openWindow('contact')">{data.ui.contactBtn}</button>
+</div>
+
+<!-- Profile Window -->
+<div id="window-about" class="virtual-window" role="dialog" aria-modal="true" aria-labelledby="about-window-title">
+  <div class="window-header">
+    <span id="about-window-title">PROFILE DATA // {data.profile.location.toUpperCase()}</span>
+    <button class="win-close" onclick="closeWindow('about')" aria-label="Close profile window">&times;</button>
+  </div>
+  <div class="window-content">
+    <div class="profile-section">
+      <img src="/assets/images/profile/myprof.webp" alt="Juhen Fashikha Wildan" class="holo-img" loading="lazy" decoding="async" />
+      <h2>{data.profile.name}</h2>
+      <p class="role-highlight">{data.profile.role}</p>
+      <p class="bio-text">{data.profile.bio}</p>
+      <a href="/assets/files/Juhen_Wildan_CV.pdf" class="btn-download" target="_blank" rel="noopener noreferrer">
+        {data.ui.cvBtn}
+      </a>
+    </div>
+
+    <div class="stats-section">
+      <h3 class="holo-title">{data.ui.skillMatrixTitle}</h3>
+      <div class="skill-grid">
+        {data.profile.skills.map((skill) => (
+          <div class="skill-item">
+            <span>{skill.name}</span>
+            <div class="progress-bar">
+              <div class="fill" style={`width: ${skill.level}%`}></div>
+            </div>
+          </div>
+        ))}
+      </div>
+
+      <h3 class="holo-title mt-4">{data.ui.careerTitle}</h3>
+      <div class="holo-timeline">
+        {data.profile.timeline.map((item) => (
+          <div class="tl-item">
+            <span class="tl-date">{item.date}</span>
+            <h4>{item.title}</h4>
+            <p>{item.desc}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Contact Window -->
+<div id="window-contact" class="virtual-window" role="dialog" aria-modal="true" aria-labelledby="contact-window-title">
+  <div class="window-header">
+    <span id="contact-window-title">CONTACT // KYOTO, JP</span>
+    <button class="win-close" onclick="closeWindow('contact')" aria-label="Close contact window">&times;</button>
+  </div>
+  <div class="window-content contact-layout">
+    <div class="contact-info">
+      <h3 style="font-family: 'JetBrains Mono', monospace; color: #00ffc8; margin-top: 0;">
+        {data.ui.contactHeading}
+      </h3>
+      <p style="color: #ccc; line-height: 1.6; font-size: 0.95rem; margin-bottom: 30px;">
+        {data.ui.contactSub}
+      </p>
+      <div class="contact-details">
+        <div style="margin-bottom: 15px; display: flex; align-items: center; gap: 10px;">
+          <i class="fas fa-envelope" style="color: #00ffc8;"></i>
+          <a href="mailto:juhenwildan@gmail.com" style="color: white; text-decoration: none; font-family: monospace; letter-spacing: 1px;">
+            juhenwildan@gmail.com
+          </a>
+        </div>
+        <div style="display: flex; align-items: center; gap: 10px;">
+          <i class="fas fa-map-marker-alt" style="color: #00ffc8;"></i>
+          <span style="color: #aaa;">{data.profile.location}</span>
+        </div>
+      </div>
+    </div>
+    <form id="contactForm" action="https://formspree.io/f/maqezzpo" method="POST">
+      <div class="input-group">
+        <label for="contact-name" class="sr-only">Name</label>
+        <input type="text" id="contact-name" name="name" placeholder="Name" required />
+      </div>
+      <div class="input-group">
+        <label for="contact-email" class="sr-only">Email</label>
+        <input type="email" id="contact-email" name="email" placeholder="Email" required />
+      </div>
+      <div class="input-group">
+        <label for="contact-message" class="sr-only">Message</label>
+        <textarea id="contact-message" name="message" placeholder="Message" rows="5" required></textarea>
+      </div>
+      <button type="submit" class="btn-send">{data.ui.sendBtn}</button>
+    </form>
+  </div>
+</div>
+
+<!-- Detail Modal -->
+<div id="data-panel" class="panel-overlay" role="dialog" aria-modal="true" aria-labelledby="panel-title">
+  <div class="panel-content">
+    <button class="close-btn" onclick="closePanel()" aria-label="Close details panel">&times;</button>
+    <div class="panel-header">
+      <span id="panel-type" class="panel-badge">PROJECT</span>
+      <span id="panel-date" class="panel-year">2025</span>
+    </div>
+    <h2 id="panel-title">Title</h2>
+    <div class="panel-body">
+      <p id="panel-desc"></p>
+    </div>
+    <div class="panel-footer">
+      <a id="panel-link" href="#" class="action-btn">OPEN</a>
+    </div>
+  </div>
+</div>
+
+<script id="mind-payload" type="application/json" set:html={JSON.stringify(data)}></script>
+
+<script is:inline>
+  // 1. Magnetic Neural Constellation Canvas (ported from sketch.js)
+  (function () {
+    const canvas = document.createElement('canvas');
+    canvas.id = 'bg-canvas';
+    canvas.style.position = 'fixed';
+    canvas.style.top = '0';
+    canvas.style.left = '0';
+    canvas.style.zIndex = '-1';
+    document.body.prepend(canvas);
+
+    const ctx = canvas.getContext('2d');
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    let width = window.innerWidth;
+    let height = window.innerHeight;
+    let particles = [];
+    let mouse = { x: -9999, y: -9999 };
+    let rafId = null;
+    const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    function resize() {
+      width = window.innerWidth;
+      height = window.innerHeight;
+      canvas.width = width * dpr;
+      canvas.height = height * dpr;
+      canvas.style.width = width + 'px';
+      canvas.style.height = height + 'px';
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    }
+
+    const random = (min, max) => Math.random() * (max - min) + min;
+
+    class Particle {
+      constructor() {
+        this.x = random(0, width);
+        this.y = random(0, height);
+        this.vx = random(-0.4, 0.4);
+        this.vy = random(-0.4, 0.4);
+        this.size = random(1.5, 3);
+      }
+      update() {
+        this.x += this.vx;
+        this.y += this.vy;
+        if (this.x < 0 || this.x > width) this.vx *= -1;
+        if (this.y < 0 || this.y > height) this.vy *= -1;
+        const dx = this.x - mouse.x;
+        const dy = this.y - mouse.y;
+        const distMouse = Math.hypot(dx, dy);
+        if (distMouse < 80) {
+          this.vx += (dx / (distMouse || 1)) * 0.5;
+          this.vy += (dy / (distMouse || 1)) * 0.5;
+          const speed = Math.hypot(this.vx, this.vy);
+          if (speed > 2) {
+            this.vx = (this.vx / speed) * 2;
+            this.vy = (this.vy / speed) * 2;
+          }
+        } else {
+          const speed = Math.hypot(this.vx, this.vy);
+          if (speed > 0.5) {
+            this.vx = (this.vx / speed) * 0.5;
+            this.vy = (this.vy / speed) * 0.5;
+          }
+        }
+      }
+      draw() {
+        ctx.beginPath();
+        ctx.fillStyle = 'rgba(100, 200, 255, 0.7)';
+        ctx.arc(this.x, this.y, this.size / 2, 0, Math.PI * 2);
+        ctx.fill();
+      }
+    }
+
+    function draw() {
+      ctx.fillStyle = 'rgb(5, 5, 8)';
+      ctx.fillRect(0, 0, width, height);
+      for (const p of particles) { p.update(); p.draw(); }
+      for (let i = 0; i < particles.length; i++) {
+        for (let j = i + 1; j < particles.length; j++) {
+          const d = Math.hypot(particles[i].x - particles[j].x, particles[i].y - particles[j].y);
+          if (d < 100) {
+            ctx.beginPath();
+            ctx.strokeStyle = `rgba(100, 200, 255, ${(1 - d / 100) * 0.31})`;
+            ctx.lineWidth = 1;
+            ctx.moveTo(particles[i].x, particles[i].y);
+            ctx.lineTo(particles[j].x, particles[j].y);
+            ctx.stroke();
+          }
+        }
+        const dm = Math.hypot(particles[i].x - mouse.x, particles[i].y - mouse.y);
+        if (dm < 150) {
+          ctx.beginPath();
+          ctx.strokeStyle = `rgba(0, 255, 200, ${(1 - dm / 150) * 0.59})`;
+          ctx.lineWidth = 1.5;
+          ctx.moveTo(particles[i].x, particles[i].y);
+          ctx.lineTo(mouse.x, mouse.y);
+          ctx.stroke();
+        }
+      }
+      rafId = requestAnimationFrame(draw);
+    }
+
+    resize();
+    particles = Array.from({ length: width < 768 ? 30 : 70 }, () => new Particle());
+    if (prefersReducedMotion) { draw(); cancelAnimationFrame(rafId); } else { draw(); }
+
+    window.addEventListener('resize', resize);
+    window.addEventListener('mousemove', (e) => { mouse.x = e.clientX; mouse.y = e.clientY; });
+    window.addEventListener('mouseout', () => { mouse.x = -9999; mouse.y = -9999; });
+    document.addEventListener('visibilitychange', () => {
+      if (document.hidden && rafId) cancelAnimationFrame(rafId);
+      else if (!document.hidden && !prefersReducedMotion) draw();
+    });
+  })();
+
+  // 2. Mind Orbit Renderer & Interactive Windows
+  (function () {
+    const payload = JSON.parse(document.getElementById('mind-payload').textContent);
+    const globalRepository = payload.nodes;
+    let currentActiveCategory = 'all';
+    let lastFocusedElement = null;
+
+    function focusDialog(el) {
+      lastFocusedElement = document.activeElement;
+      const target = el.querySelector('.win-close, .close-btn, button, [href], input, textarea');
+      if (target) target.focus();
+    }
+
+    function restoreFocus() {
+      if (lastFocusedElement && typeof lastFocusedElement.focus === 'function') lastFocusedElement.focus();
+      lastFocusedElement = null;
+    }
+
+    function renderProfile(profile) {
+      const container = document.getElementById('ui-layer');
+      if (!container) return;
+      const centerNode = document.createElement('div');
+      centerNode.className = 'core-identity fade-in';
+      centerNode.innerHTML = `
+        <div class="identity-content">
+          <h1>${profile.name}</h1>
+          <p class="role-text">${profile.role}</p>
+          <div class="social-orbit">
+            <a href="${profile.social.github}" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><i class="fab fa-github"></i></a>
+            <a href="${profile.social.linkedin}" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><i class="fab fa-linkedin"></i></a>
+            <a href="${profile.social.twitter}" target="_blank" rel="noopener noreferrer" aria-label="X"><i class="fa-brands fa-x-twitter"></i></a>
+            <a href="${profile.social.instagram}" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+            <a href="${profile.social.scholar}" target="_blank" rel="noopener noreferrer" aria-label="Google Scholar"><i class="fas fa-graduation-cap"></i></a>
+            <a href="${profile.social.orcid}" target="_blank" rel="noopener noreferrer" aria-label="ORCID"><i class="fab fa-orcid"></i></a>
+            <a href="${profile.social.email}" aria-label="Email"><i class="fas fa-envelope"></i></a>
+          </div>
+          <div class="system-status" role="button" tabindex="0" onclick="triggerSystemRefresh(this)">
+            <span class="status-dot"></span>
+            <span class="status-text">${payload.ui.shuffleHint}</span>
+          </div>
+        </div>
+      `;
+      container.appendChild(centerNode);
+    }
+
+    function renderNodes(nodes) {
+      const container = document.getElementById('ui-layer');
+      if (!container) return;
+      const isMobile = window.innerWidth < 768;
+      const cleanNodes = nodes.filter((n) => !n.isHidden);
+      const archiveNode = cleanNodes.find((n) => n.type === 'archive');
+      const contentNodes = cleanNodes.filter((n) => n.type !== 'archive').sort(() => Math.random() - 0.5);
+
+      const maxCount = isMobile ? (archiveNode ? 3 : 4) : (archiveNode ? 9 : 10);
+      const nodesToRender = contentNodes.slice(0, maxCount);
+      if (archiveNode) nodesToRender.push(archiveNode);
+
+      nodesToRender.forEach((node, index) => {
+        let x, y;
+        if (isMobile) {
+          const slots = [{ x: 25, y: 20 }, { x: 75, y: 20 }, { x: 25, y: 68 }, { x: 75, y: 68 }];
+          x = slots[index % 4].x;
+          y = slots[index % 4].y;
+        } else {
+          const angle = index * ((2 * Math.PI) / nodesToRender.length);
+          const radius = index % 2 === 0 ? 23 : 34;
+          const aspect = window.innerWidth / window.innerHeight;
+          x = Math.max(12, Math.min(88, 50 + radius * (aspect > 1 ? 1.3 : 1) * Math.cos(angle)));
+          y = Math.max(15, Math.min(85, 50 + radius * 1.2 * Math.sin(angle)));
+        }
+
+        const el = document.createElement('div');
+        el.className = `node node-${node.type}` + (node.type === 'archive' ? ' node-archive' : '');
+        el.setAttribute('tabindex', '0');
+        el.setAttribute('role', 'button');
+        el.style.left = `${x}%`;
+        el.style.top = `${y}%`;
+        el.style.opacity = '0';
+        el.style.transform = 'translate(-50%, -50%) scale(0)';
+
+        setTimeout(() => {
+          el.style.opacity = '0.96';
+          el.style.transform = 'translate(-50%, -50%) scale(1)';
+        }, index * 80);
+
+        el.innerHTML = `
+          <span class="node-date" style="color:var(--color-${node.type})">${node.type.toUpperCase()} • ${node.date}</span>
+          <h3>${node.title}</h3>
+          <span class="click-hint">${payload.ui.tapDetail}</span>
+        `;
+
+        const activate = () => (node.type === 'archive' ? window.openArchiveWindow() : window.showDetail(node));
+        el.addEventListener('click', (e) => { e.stopPropagation(); activate(); });
+        el.addEventListener('keydown', (e) => {
+          if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); activate(); }
+        });
+        container.appendChild(el);
+      });
+    }
+
+    window.filterMind = function (category) {
+      currentActiveCategory = category;
+      document.querySelectorAll('.filter-btn').forEach((btn) => {
+        btn.classList.toggle('active', btn.getAttribute('onclick')?.includes(`'${category}'`));
+      });
+      document.querySelectorAll('.node').forEach((n) => n.remove());
+      const filtered = category === 'all' ? globalRepository : globalRepository.filter((n) => n.type === category);
+      renderNodes(filtered);
+    };
+
+    window.openWindow = function (id) {
+      const target = document.getElementById(`window-${id}`);
+      if (!target) return;
+      const wasActive = target.classList.contains('active');
+      document.querySelectorAll('.virtual-window').forEach((w) => w.classList.remove('active'));
+      if (!wasActive) { target.classList.add('active'); focusDialog(target); }
+      else restoreFocus();
+    };
+
+    window.closeWindow = function (id) {
+      document.getElementById(`window-${id}`)?.classList.remove('active');
+      restoreFocus();
+    };
+
+    window.openArchiveWindow = function () {
+      const win = document.getElementById('archive-window');
+      if (win) { win.classList.add('active'); window.switchArchiveTab('project'); focusDialog(win); }
+    };
+
+    window.closeArchive = function () {
+      document.getElementById('archive-window')?.classList.remove('active');
+      restoreFocus();
+    };
+
+    window.switchArchiveTab = function (type) {
+      document.querySelectorAll('.tab-btn').forEach((btn) => {
+        const match = btn.getAttribute('onclick')?.includes(type);
+        btn.classList.toggle('active', match);
+        btn.setAttribute('aria-selected', match ? 'true' : 'false');
+      });
+      const tbody = document.getElementById('archive-list-body');
+      const empty = document.getElementById('empty-state');
+      if (!tbody) return;
+      tbody.innerHTML = '';
+      const list = globalRepository.filter((n) => n.type !== 'archive' && (type === 'blog' ? n.type === 'blog' : n.type !== 'blog'));
+      if (empty) empty.style.display = list.length === 0 ? 'block' : 'none';
+      list.forEach((item) => {
+        const isExternal = item.link?.startsWith('http');
+        const tr = document.createElement('tr');
+        tr.innerHTML = `
+          <td style="color:#888;">${item.date}</td>
+          <td style="font-weight:bold; color:#fff;">${item.title}</td>
+          <td><span class="tag-badge tag-${item.type}">${item.type.toUpperCase()}</span></td>
+          <td><a href="${item.link || '#'}" ${isExternal ? 'target="_blank" rel="noopener noreferrer"' : ''} class="archive-link">OPEN ></a></td>
+        `;
+        tbody.appendChild(tr);
+      });
+    };
+
+    window.showDetail = function (node) {
+      const panel = document.getElementById('data-panel');
+      if (!panel) return;
+      const badge = document.getElementById('panel-type');
+      badge.innerText = node.type;
+      badge.style.color = `var(--color-${node.type})`;
+      document.getElementById('panel-date').innerText = node.date;
+      document.getElementById('panel-title').innerText = node.title;
+
+      let rawDesc = node.content || node.description || '-';
+      if (node.type === 'experience' && rawDesc.includes(' - ')) {
+        const idx = rawDesc.indexOf(' - ');
+        rawDesc = `<strong style="color:#F1F5F9;display:block;margin-bottom:8px;">${rawDesc.slice(0, idx)}</strong>${rawDesc.slice(idx + 3)}`;
+      }
+      document.getElementById('panel-desc').innerHTML = rawDesc;
+
+      const linkBtn = document.getElementById('panel-link');
+      if (node.link && node.link !== '#') {
+        const isExternal = node.link.startsWith('http');
+        linkBtn.style.display = 'inline-block';
+        linkBtn.href = node.link;
+        if (isExternal) {
+          linkBtn.setAttribute('target', '_blank');
+          linkBtn.setAttribute('rel', 'noopener noreferrer');
+        } else {
+          linkBtn.removeAttribute('target');
+          linkBtn.removeAttribute('rel');
+        }
+        linkBtn.innerText = node.isCaseStudy
+          ? payload.ui.viewCaseStudy
+          : node.type === 'project'
+            ? payload.ui.viewProject
+            : payload.ui.visitLink;
+      } else {
+        linkBtn.style.display = 'none';
+      }
+      panel.classList.add('active');
+      focusDialog(panel);
+    };
+
+    window.closePanel = function () {
+      document.getElementById('data-panel')?.classList.remove('active');
+      restoreFocus();
+    };
+
+    window.triggerSystemRefresh = function (el) {
+      const span = el.querySelector('.status-text');
+      span.innerText = 'PROCESSING...';
+      document.querySelectorAll('.node').forEach((n) => {
+        n.style.transform = 'translate(-50%, -50%) scale(0) rotate(180deg)';
+        n.style.opacity = '0';
+      });
+      setTimeout(() => {
+        window.filterMind(currentActiveCategory);
+        span.innerText = payload.ui.shuffleHint;
+      }, 450);
+    };
+
+    document.addEventListener('DOMContentLoaded', () => {
+      renderProfile(payload.profile);
+      renderNodes(globalRepository);
+
+      const boot = document.getElementById('boot-screen');
+      const term = document.getElementById('terminal-text');
+      if (boot && term) {
+        if (sessionStorage.getItem('booted')) {
+          boot.remove();
+        } else {
+          sessionStorage.setItem('booted', '1');
+          const logs = ['INITIALIZING KYOTO NODE...', 'LOADING CROSS-DISCIPLINARY INDEX...', 'ACCESS GRANTED.'];
+          let d = 0;
+          logs.forEach((t) => {
+            setTimeout(() => {
+              const line = document.createElement('div');
+              line.innerText = `> ${t}`;
+              term.appendChild(line);
+            }, (d += 220));
+          });
+          setTimeout(() => {
+            boot.style.opacity = '0';
+            setTimeout(() => boot.remove(), 400);
+          }, d + 350);
+        }
+      }
+    });
+
+    window.addEventListener('click', (e) => {
+      if (!e.target.closest('.virtual-window, .filter-btn, .node, .core-identity, .panel-content')) {
+        document.querySelectorAll('.virtual-window').forEach((w) => w.classList.remove('active'));
+        window.closePanel();
+      }
+    });
+
+    window.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        document.querySelectorAll('.virtual-window').forEach((w) => w.classList.remove('active'));
+        window.closePanel();
+      }
+    });
+  })();
+</script>

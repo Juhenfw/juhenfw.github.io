@@ -1,0 +1,111 @@
+---
+import ArticleLayout from '../../../layouts/ArticleLayout.astro';
+import ModelViewer3D from '../../../components/ModelViewer3D.astro';
+import { caseStudies, type CaseStudyEntry } from '../../../data/caseStudies';
+import type { Lang } from '../../../data/portfolio';
+
+export function getStaticPaths() {
+  const langs: Lang[] = ['en', 'ja'];
+  return langs.flatMap((lang) =>
+    caseStudies.map((entry) => ({
+      params: { lang, slug: entry.slug },
+      props: { entry },
+    }))
+  );
+}
+
+const { lang, slug } = Astro.params as { lang: Lang; slug: string };
+const { entry } = Astro.props as { entry: CaseStudyEntry };
+const content = entry[lang];
+const altLang: Lang = lang === 'en' ? 'ja' : 'en';
+const altPath = `/${altLang}/projects/${slug}`;
+
+const headings =
+  lang === 'ja'
+    ? {
+        problem: '1. 課題と背景 (Problem)',
+        architecture: '2. システム構成・設計 (Architecture)',
+        tradeoffs: '3. 設計トレードオフ (Trade-offs)',
+        results: '4. 成果と検証結果 (Measurable Results)',
+        colDecision: '設計項目',
+        colAlt: '比較案',
+        colChosen: '採用案',
+        colReason: '選定理由',
+      }
+    : {
+        problem: '1. Problem & Constraints',
+        architecture: '2. System Architecture',
+        tradeoffs: '3. Engineering Trade-Offs',
+        results: '4. Measurable Results',
+        colDecision: 'Decision',
+        colAlt: 'Alternative',
+        colChosen: 'Chosen Approach',
+        colReason: 'Rationale',
+      };
+---
+
+<ArticleLayout
+  title={content.title}
+  description={content.subtitle}
+  lang={lang}
+  category={lang === 'ja' ? 'ケーススタディ' : 'CASE STUDY'}
+  date={content.date}
+  readTime={content.readTime}
+  altPath={altPath}
+>
+  <section class="metrics-grid" aria-label="Key metrics">
+    {content.metrics.map((m) => (
+      <div class="metric-card">
+        <span class="metric-value">{m.value}</span>
+        <span class="metric-label">{m.label}</span>
+      </div>
+    ))}
+  </section>
+
+  <div class="tech-chips">
+    {content.techStack.map((tech) => (
+      <span class="tech-chip">{tech}</span>
+    ))}
+  </div>
+
+  {content.model3d && (
+    <ModelViewer3D
+      src={content.model3d.src}
+      alt={content.model3d.alt}
+      caption={content.model3d.caption}
+    />
+  )}
+
+  <h2>{headings.problem}</h2>
+  {content.sections.problem.map((p) => <p>{p}</p>)}
+
+  <h2>{headings.architecture}</h2>
+  {content.sections.architecture.map((p) => <p>{p}</p>)}
+
+  <h2>{headings.tradeoffs}</h2>
+  <table class="tradeoff-table">
+    <thead>
+      <tr>
+        <th>{headings.colDecision}</th>
+        <th>{headings.colAlt}</th>
+        <th>{headings.colChosen}</th>
+        <th>{headings.colReason}</th>
+      </tr>
+    </thead>
+    <tbody>
+      {content.sections.tradeoffs.map((row) => (
+        <tr>
+          <td><strong>{row.decision}</strong></td>
+          <td>{row.optionA}</td>
+          <td style="color: #00ffcc;">{row.chosen}</td>
+          <td>{row.rationale}</td>
+        </tr>
+      ))}
+    </tbody>
+  </table>
+
+  <h2>{headings.results}</h2>
+  <ul>
+    {content.sections.results.map((r) => <li>{r}</li>)}
+  </ul>
+</ArticleLayout>

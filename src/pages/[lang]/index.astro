@@ -1,0 +1,16 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import MindOrbitApp from '../../components/MindOrbitApp.astro';
+import { portfolioData, type Lang } from '../../data/portfolio';
+
+export function getStaticPaths() {
+  return [{ params: { lang: 'en' } }, { params: { lang: 'ja' } }];
+}
+
+const { lang } = Astro.params as { lang: Lang };
+const data = portfolioData[lang];
+---
+
+<BaseLayout title={data.meta.title} description={data.meta.description} lang={lang}>
+  <MindOrbitApp lang={lang} />
+</BaseLayout>

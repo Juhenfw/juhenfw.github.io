@@ -1,0 +1,94 @@
+---
+import type { Lang } from '../data/portfolio';
+
+interface Props {
+  title: string;
+  description: string;
+  lang?: Lang;
+  ogImage?: string;
+  ogType?: 'website' | 'article';
+  stylesheet?: 'global' | 'article';
+}
+
+const {
+  title,
+  description,
+  lang = 'en',
+  ogImage = '/og/default-card.png',
+  ogType = 'website',
+  stylesheet = 'global',
+} = Astro.props;
+
+const canonicalURL = new URL(Astro.url.pathname, Astro.site);
+const resolvedOgImage = new URL(ogImage, Astro.site);
+const ogLocale = lang === 'ja' ? 'ja_JP' : 'en_US';
+---
+
+<!DOCTYPE html>
+<html lang={lang}>
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>{title}</title>
+  <meta name="description" content={description} />
+  <meta name="author" content="Juhen Fashikha Wildan" />
+  <link rel="canonical" href={canonicalURL} />
+
+  <!-- Alternate Hreflang for Bilingual SEO -->
+  <link rel="alternate" hreflang="en" href={new URL('/en/', Astro.site)} />
+  <link rel="alternate" hreflang="ja" href={new URL('/ja/', Astro.site)} />
+  <link rel="alternate" hreflang="x-default" href={new URL('/en/', Astro.site)} />
+
+  <!-- OpenGraph (LinkedIn / X / Messaging Cards) -->
+  <meta property="og:type" content={ogType} />
+  <meta property="og:url" content={canonicalURL} />
+  <meta property="og:locale" content={ogLocale} />
+  <meta property="og:title" content={title} />
+  <meta property="og:description" content={description} />
+  <meta property="og:image" content={resolvedOgImage} />
+
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content={title} />
+  <meta name="twitter:description" content={description} />
+  <meta name="twitter:image" content={resolvedOgImage} />
+
+  <link rel="icon" type="image/png" href="/assets/images/logo/logo.png" />
+
+  <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin />
+  <link rel="preconnect" href="https://fonts.googleapis.com" crossorigin />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&family=Noto+Sans+JP:wght@400;600;700&family=Space+Grotesk:wght@400;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <link
+    rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css"
+  />
+
+  <script type="application/ld+json" set:html={JSON.stringify({
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "name": "Juhen Fashikha Wildan",
+    "url": "https://juhenfw.github.io/",
+    "image": "https://juhenfw.github.io/assets/images/logo/logo.png",
+    "jobTitle": "Product Design Engineer",
+    "address": {
+      "@type": "PostalAddress",
+      "addressLocality": "Kyoto",
+      "addressCountry": "JP"
+    },
+    "sameAs": [
+      "https://github.com/juhenfw",
+      "https://linkedin.com/in/juhenfw",
+      "https://x.com/juhenfw_",
+      "https://www.instagram.com/juhenfw_",
+      "https://scholar.google.com/citations?user=7VxM9hwAAAAJ&hl=id",
+      "https://orcid.org/0009-0009-9073-4625"
+    ]
+  })} />
+</head>
+<body>
+  <slot />
+</body>
+</html>

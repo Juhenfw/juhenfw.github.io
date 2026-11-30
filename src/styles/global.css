@@ -1030,3 +1030,42 @@ button:focus-visible,
     background-color: rgba(0, 255, 200, 0.05) !important; /* Sentuhan warna latar tipis */
     border-radius: 4px;
 }
+
+/* =========================================
+   BILINGUAL SWITCHER (EN / 日本語)
+   ========================================= */
+.lang-switcher {
+    position: fixed;
+    top: 24px;
+    right: 24px;
+    z-index: 300;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    background: rgba(15, 23, 42, 0.85);
+    padding: 6px 12px;
+    border-radius: 30px;
+    border: 1px solid rgba(0, 255, 204, 0.2);
+    backdrop-filter: blur(12px);
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.75rem;
+}
+
+.lang-switcher a {
+    color: #94A3B8;
+    text-decoration: none;
+    padding: 4px 10px;
+    border-radius: 20px;
+    transition: all 0.25s ease;
+    font-weight: 700;
+}
+
+.lang-switcher a:hover {
+    color: #F1F5F9;
+}
+
+.lang-switcher a.active {
+    background: var(--color-accent);
+    color: #080B10;
+    box-shadow: 0 0 12px rgba(0, 255, 204, 0.35);
+}

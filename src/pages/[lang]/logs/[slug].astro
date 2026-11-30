@@ -1,0 +1,44 @@
+---
+import ArticleLayout from '../../../layouts/ArticleLayout.astro';
+import { engineeringLogs, type EngineeringLogEntry } from '../../../data/logs';
+import type { Lang } from '../../../data/portfolio';
+
+export function getStaticPaths() {
+  const langs: Lang[] = ['en', 'ja'];
+  return langs.flatMap((lang) =>
+    engineeringLogs.map((entry) => ({
+      params: { lang, slug: entry.slug },
+      props: { entry },
+    }))
+  );
+}
+
+const { lang, slug } = Astro.params as { lang: Lang; slug: string };
+const { entry } = Astro.props as { entry: EngineeringLogEntry };
+const content = entry[lang];
+const altLang: Lang = lang === 'en' ? 'ja' : 'en';
+const altPath = `/${altLang}/logs/${slug}`;
+---
+
+<ArticleLayout
+  title={content.title}
+  description={content.subtitle}
+  lang={lang}
+  category={lang === 'ja' ? '技術ノート' : 'ENGINEERING LOG'}
+  date={content.date}
+  readTime={content.readTime}
+  altPath={altPath}
+>
+  <div class="tech-chips">
+    {content.tags.map((tag) => (
+      <span class="tech-chip">{tag}</span>
+    ))}
+  </div>
+
+  {content.sections.map((sec) => (
+    <>
+      <h2>{sec.heading}</h2>
+      {sec.paragraphs.map((p) => <p>{p}</p>)}
+    </>
+  ))}
+</ArticleLayout>

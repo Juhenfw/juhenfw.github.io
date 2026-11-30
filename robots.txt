@@ -1,4 +1,0 @@
-User-agent: *
-Allow: /
-
-Sitemap: https://juhenfw.github.io/sitemap.xml
