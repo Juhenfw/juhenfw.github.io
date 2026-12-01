@@ -36,10 +36,6 @@ const langLabels: Record<Lang, string> = {
 
 ---
 
-Setelah ketiga file disimpan, jalankan `npm run dev` dan coba klik pergantian **`EN | ID | 日本語 | 中文`** di halaman utama maupun halaman artikel.
-
-*(Catatan kecil: cek juga file `src/pages/index.astro` jika di dalamnya ada script auto-redirect memakai `localStorage.getItem('preferredLang')`—mau sekalian kita cek supaya otomatis mendeteksi bahasa `id` dan `zh` juga?)*
-
 <!-- Boot Screen (skipped automatically after first visit in session) -->
 <div id="boot-screen" aria-hidden="true">
   <div class="terminal-loader">
