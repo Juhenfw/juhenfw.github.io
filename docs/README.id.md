@@ -25,7 +25,7 @@
 
 ## 🎬 Pratinjau Visual
 
-> 💡 **Tips:** Ganti `public/demo.gif` dengan rekaman layar singkat (5–8 detik) yang menampilkan **rotasi model CAD 3D**, **pengacakan node Mind Orbit**, serta **perpindahan 4 bahasa secara instan**.
+<!-- > 💡 **Tips:** Ganti `public/demo.gif` dengan rekaman layar singkat (5–8 detik) yang menampilkan **rotasi model CAD 3D**, **pengacakan node Mind Orbit**, serta **perpindahan 4 bahasa secara instan**. -->
 
 | Tampilan Desktop (Dashboard Mind Orbit) | Tampilan Mobile (Kartu Responsif) |
 | :---: | :---: |

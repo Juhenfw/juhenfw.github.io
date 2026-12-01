@@ -25,7 +25,7 @@
 
 ## 🎬 Visual Preview
 
-> 💡 **Tip:** Replace `public/demo.gif` with a 5–8 second screen recording showcasing the **3D CAD rotation**, **Mind Orbit node shuffling**, and **instant 4-language switching**.
+<!-- > 💡 **Tip:** Replace `public/demo.gif` with a 5–8 second screen recording showcasing the **3D CAD rotation**, **Mind Orbit node shuffling**, and **instant 4-language switching**. -->
 
 | Desktop View (Mind Orbit Dashboard) | Mobile View (Responsive Card Stack) |
 | :---: | :---: |
