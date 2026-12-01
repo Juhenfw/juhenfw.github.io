@@ -632,7 +632,7 @@ export const caseStudies: CaseStudyEntry[] = [
       techStack: ['EasyEDA', 'Proteus回路シミュレーション', '3D光学チャンバCAD', '組込みC++', '光流体センシング'],
       model3d: {
         src: '/models/Optical-Fluid.glb',
-        alt: '作業者追従ツアーロボット 3D CADモデル',
+        alt: 'ローダミンB検出用 光流体濃度分析プロトタイプ 3D CADモデル',
         caption: 'インタラクティブ3D CADアセンブリ — ドラッグで回転・スクロールで拡大縮小',
       },
       sections: {
