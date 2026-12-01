@@ -29,7 +29,7 @@
 
 | 桌面端视图（Mind Orbit 仪表盘） | 移动端视图（响应式卡片流） |
 | :---: | :---: |
-| ![桌面端预览](../public/preview.png) | ![移动端预览](../public/preview-mobile.png) |
+| ![桌面端预览](../public/preview.gif) | ![移动端预览](../public/preview-mobile.gif) |
 
 ---
 

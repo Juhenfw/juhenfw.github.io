@@ -29,7 +29,7 @@
 
 | Tampilan Desktop (Dashboard Mind Orbit) | Tampilan Mobile (Kartu Responsif) |
 | :---: | :---: |
-| ![Pratinjau Desktop](../public/preview.png) | ![Pratinjau Mobile](../public/preview-mobile.png) |
+| ![Pratinjau Desktop](../public/preview.gif) | ![Pratinjau Mobile](../public/preview-mobile.gif) |
 
 ---
 

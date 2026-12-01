@@ -29,7 +29,7 @@
 
 | Desktop View (Mind Orbit Dashboard) | Mobile View (Responsive Card Stack) |
 | :---: | :---: |
-| ![Desktop Preview](public/preview.png) | ![Mobile Preview](public/preview-mobile.png) |
+| ![Desktop Preview](public/preview.gif) | ![Mobile Preview](public/preview-mobile.gif) |
 
 ---
 

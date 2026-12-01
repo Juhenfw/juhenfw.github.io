@@ -29,7 +29,7 @@
 
 | デスクトップ表示（Mind Orbit ダッシュボード） | モバイル表示（レスポンシブカード） |
 | :---: | :---: |
-| ![デスクトッププレビュー](../public/preview.png) | ![モバイルプレビュー](../public/preview-mobile.png) |
+| ![デスクトッププレビュー](../public/preview.gif) | ![モバイルプレビュー](../public/preview-mobile.gif) |
 
 ---
 
