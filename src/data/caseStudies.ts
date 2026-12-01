@@ -664,6 +664,98 @@ export const caseStudies: CaseStudyEntry[] = [
         ],
       },
     },
+    id: {
+      title: 'Purwarupa Analisis Optik-Fluida untuk Rhodamine B',
+      subtitle:
+        'Detektor konsentrasi kimia portabel end-to-end yang dirancang sebagai alternatif fungsional spektrofotometer UV-Vis—mencakup CAD 3D ruang optik, desain PCB kustom, dan firmware tertanam.',
+      date: '2025',
+      readTime: '5 menit baca',
+      metrics: [
+        { value: 'Alt. UV-Vis', label: 'Penginderaan Kimia Fungsional' },
+        { value: 'End-to-End', label: 'CAD 3D + PCB + Firmware' },
+        { value: 'Real-Time', label: 'Analisis Konsentrasi MCU' },
+      ],
+      techStack: ['EasyEDA', 'Simulasi Proteus', 'CAD 3D Ruang Optik', 'Mikrokontroler C++', 'Penginderaan Optik-Fluida'],
+      model3d: {
+        src: '/models/Optical-Fluid.glb',
+        alt: 'Model CAD 3D Purwarupa Analisis Rhodamine B',
+        caption: 'Perakitan CAD 3D Interaktif — Seret untuk memutar, gulir untuk memperbesar',
+      },
+      sections: {
+        problem: [
+          'Pengukuran konsentrasi pewarna Rhodamine B umumnya bergantung pada spektrofotometer UV-Vis meja yang mahal dan tidak praktis untuk pengujian ringkas atau di lapangan.',
+          'Membangun penganalisis optik-fluida berbiaya rendah menuntut koordinasi ketat di tiga disiplin ilmu: geometri mekanik kedap cahaya, elektronika PCB analog/digital rendah derau, serta firmware pembacaan tertanam yang stabil.',
+        ],
+        architecture: [
+          'Menangani seluruh siklus hidup perangkat keras hingga perangkat lunak dari nol: memodelkan ruang optik 3D kustom untuk menampung sampel fluida sekaligus menyelaraskan jalur pemancar-detektor optik tanpa kebocoran cahaya sekitar.',
+          'Mensimulasikan rangkaian di Proteus dan merancang tata letak PCB kustom di EasyEDA, dipadukan dengan firmware mikrokontroler untuk akuisisi sensor dan analisis konsentrasi kimia secara real-time.',
+        ],
+        tradeoffs: [
+          {
+            decision: 'Integrasi Elektronika',
+            optionA: 'Purwarupa breadboard / kabel jumper',
+            chosen: 'Skematik tersimulasi (Proteus) + PCB kustom (EasyEDA)',
+            rationale: 'Meminimalkan derau parasitik dan pergeseran kontak mekanis pada pengukuran sinyal sensor optik berlevel rendah.',
+          },
+          {
+            decision: 'Housing Optik',
+            optionA: 'Jig pengujian terbuka',
+            chosen: 'Ruang kedap cahaya hasil pemodelan 3D kustom',
+            rationale: 'Mengunci keselarasan pemancar-sampel-detektor dan melindungi fotodetektor dari fluktuasi pencahayaan lingkungan.',
+          },
+        ],
+        results: [
+          'Menghasilkan purwarupa alternatif UV-Vis yang fungsional dan mandiri untuk penginderaan konsentrasi Rhodamine B secara real-time.',
+          'Memvalidasi integrasi lintas disiplin yang menyeluruh mulai dari CAD mekanik, simulasi/layout PCB, hingga akuisisi data tertanam.',
+        ],
+      },
+    },
+    zh: {
+      title: '罗丹明 B 检测光流体浓度分析原型机',
+      subtitle:
+        '面向 UV-Vis 分光光度计替代需求的端到端便携式化学浓度检测仪，涵盖 3D 光学腔体 CAD 设计、定制 PCB 开发与嵌入式固件。',
+      date: '2025',
+      readTime: '约 5 分钟阅读',
+      metrics: [
+        { value: 'UV-Vis 替代', label: '功能性化学浓度传感' },
+        { value: '端到端开发', label: '3D CAD + PCB + 固件' },
+        { value: '实时解析', label: 'MCU 浓度采集分析' },
+      ],
+      techStack: ['EasyEDA', 'Proteus 仿真', '3D 光学腔体 CAD', '微控制器 C++', '光流体传感'],
+      model3d: {
+        src: '/models/Optical-Fluid.glb',
+        alt: '罗丹明 B 光学流体分析原型机 3D CAD 模型',
+        caption: '交互式 3D CAD 装配体 — 拖动旋转，滚轮缩放',
+      },
+      sections: {
+        problem: [
+          '定量检测罗丹明 B 染料浓度通常依赖昂贵的台式 UV-Vis 分光光度计，难以满足紧凑化或现场便携检测需求。',
+          '打造低成本光流体分析仪需要在三个领域紧密协同：遮光机械结构设计、低噪声模拟/数字 PCB 电路，以及稳定的嵌入式采集固件。',
+        ],
+        architecture: [
+          '从零负责软硬件全生命周期开发：设计定制 3D 光学腔体以固定流体样品并精准对准发射端与接收端光路，同时隔绝环境杂散光。',
+          '在 Proteus 中完成电路仿真并在 EasyEDA 中绘制定制 PCB，配合微控制器固件实现实时传感器数据采集与化学浓度计算。',
+        ],
+        tradeoffs: [
+          {
+            decision: '电子电路集成',
+            optionA: '面包板与杜邦线搭接原型',
+            chosen: '电路仿真 (Proteus) + 定制 PCB (EasyEDA)',
+            rationale: '有效抑制微弱光学传感器信号测量中的寄生噪声与机械接触漂移。',
+          },
+          {
+            decision: '光学检测结构',
+            optionA: '开放式测试治具',
+            chosen: '定制 3D 建模遮光腔体',
+            rationale: '锁定光源—样品—探测器之间的几何对准关系，并屏蔽环境光变化对光电探测器的干扰。',
+          },
+        ],
+        results: [
+          '交付了可独立运行的 UV-Vis 替代功能原型机，支持罗丹明 B 浓度的实时传感检测。',
+          '验证了机械 CAD、PCB 仿真布线与嵌入式数据采集跨学科一体化整合能力。',
+        ],
+      },
+    },
   },
 {
     slug: 'material-washing-analytics',
@@ -749,6 +841,88 @@ export const caseStudies: CaseStudyEntry[] = [
         ],
       },
     },
+    id: {
+      title: 'Analitik Pencucian Material (Lantai Produksi)',
+      subtitle:
+        'Pipeline visi komputer YOLOv11s dan pelacakan spasial-temporal siap produksi yang diterapkan di PT. Yamaha Musical Products Indonesia untuk mengotomatisasi QC durasi pencelupan.',
+      date: '2025',
+      readTime: '5 menit baca',
+      metrics: [
+        { value: 'YOLOv11s', label: 'Deteksi Real-Time' },
+        { value: 'RTSP + SQL', label: 'Pencatatan 24/7 Tanpa Awak' },
+        { value: 'Disetujui', label: 'Produksi Lantai Pabrik' },
+      ],
+      techStack: ['Python (Multi-threading)', 'YOLOv11s', 'OpenCV', 'RTSP CCTV', 'SQL', 'Proses Watchdog'],
+      sections: {
+        problem: [
+          'Kontrol kualitas dan pemantauan durasi pencelupan pada proses pencucian material sepenuhnya bergantung pada pengamatan manual, sehingga audit kepatuhan menguras tenaga dan rentan terhadap kesalahan manusia.',
+          'Sistem otomatis penggantinya harus mampu berjalan terus-menerus tanpa pengawasan menggunakan umpan CCTV pabrik secara langsung tanpa berhenti saat koneksi jaringan terganggu.',
+        ],
+        architecture: [
+          'Melatih dan menerapkan pipeline deteksi YOLOv11s ke tahap produksi menggunakan dataset berlabel kustom yang disesuaikan dengan lingkungan stasiun pencucian.',
+          'Merancang backend Python multi-threaded untuk menyerap aliran RTSP CCTV secara langsung dengan pelacakan spasial-temporal guna menghitung durasi pencelupan secara real-time, didukung proses watchdog tahan gangguan dan pencatatan SQL otomatis.',
+        ],
+        tradeoffs: [
+          {
+            decision: 'Pengambilan & Pemrosesan Aliran Video',
+            optionA: 'Loop frame single-threaded',
+            chosen: 'Backend RTSP multi-threaded + Watchdog',
+            rationale: 'Memisahkan pengambilan frame dari inferensi mencegah penumpukan latensi buffer, sementara watchdog memulihkan aliran yang terputus secara otomatis untuk operasi tanpa awak di lantai pabrik.',
+          },
+          {
+            decision: 'Pengukuran Durasi',
+            optionA: 'Penghitungan kemunculan sederhana per frame',
+            chosen: 'Pelacakan spasial-temporal + pencatatan SQL',
+            rationale: 'Melacak persistensi objek melintasi batas zona menghasilkan durasi pencelupan yang akurat beserta catatan historis yang dapat diaudit oleh tim kualitas.',
+          },
+        ],
+        results: [
+          'Menggantikan alur kerja QC lantai produksi yang sepenuhnya manual dan memperoleh persetujuan pemangku kepentingan untuk penerapan operasional.',
+          'Menghadirkan pemantauan durasi pencelupan real-time yang berkelanjutan tanpa awak dengan ketertelusuran SQL otomatis.',
+        ],
+      },
+    },
+    zh: {
+      title: '清洗工序实时视觉监控与浸洗时长分析系统',
+      subtitle:
+        '部署于 PT. Yamaha Musical Products Indonesia 生产车间的生产级 YOLOv11s 计算机视觉与时空追踪流水线，用于自动化监测浸洗时长质检。',
+      date: '2025',
+      readTime: '约 5 分钟阅读',
+      metrics: [
+        { value: 'YOLOv11s', label: '实时目标检测' },
+        { value: 'RTSP + SQL', label: '7×24 无人值守记录' },
+        { value: '现场验收', label: '车间产线投产' },
+      ],
+      techStack: ['Python (多线程)', 'YOLOv11s', 'OpenCV', 'RTSP CCTV', 'SQL', '看门狗进程'],
+      sections: {
+        problem: [
+          '物料清洗环节的质量控制与浸洗时长监测完全依赖人工目视观察，导致合规审计人力成本高且易受人为误差影响。',
+          '任何自动化替代方案都必须依托现有工厂 CCTV 实时视频流实现无人值守连续运行，并在网络流波动时具备自动恢复能力。',
+        ],
+        architecture: [
+          '基于针对清洗工位环境定制标注的数据集训练并投产了 YOLOv11s 目标检测流水线。',
+          '构建了多线程 Python 后端以接入实时 RTSP 监控流，结合时空追踪算法实时计算浸洗时长，并由容错看门狗进程与自动 SQL 日志记录保障长期稳定运行。',
+        ],
+        tradeoffs: [
+          {
+            decision: '视频流接入与推理架构',
+            optionA: '单线程逐帧串行处理',
+            chosen: '多线程 RTSP 后端 + 看门狗进程',
+            rationale: '将取帧与推理流程解耦可避免缓冲区延迟堆积，同时看门狗可在视频流中断时自动重启恢复，满足车间无人值守需求。',
+          },
+          {
+            decision: '浸洗时长计量方式',
+            optionA: '简单的单帧存在计数',
+            chosen: '时空追踪 + SQL 自动归档',
+            rationale: '跨区域边界持续追踪目标驻留时间可获得精准的浸洗时长，并为质量团队沉淀可追溯的历史审计数据。',
+          },
+        ],
+        results: [
+          '全面替代了纯人工车间质检流程，并获得现场相关方签字批准正式投入生产运行。',
+          '实现了连续、无人值守的实时浸洗时长监控与自动化 SQL 数据追溯。',
+        ],
+      },
+    },
   },
   {
     slug: 'industrial-qr-pipeline',
@@ -831,6 +1005,88 @@ export const caseStudies: CaseStudyEntry[] = [
         results: [
           '700サンプル以上の統制データ分析に基づく反復チューニングにより、95%の検出信頼性を達成しました。',
           '多様な照明条件下での実機検証を通じ、リアルタイムに最適条件へ調整可能な産業用プロトタイプを確立しました。',
+        ],
+      },
+    },
+    id: {
+      title: 'Deteksi Kode QR Industri & Optimasi Optik',
+      subtitle:
+        'Pipeline visi mesin klasik menggunakan kamera Huateng Vision dan MindVision SDK, dioptimalkan secara sistematis pada 24 konfigurasi optik dan 700+ sampel uji terkontrol.',
+      date: '2025',
+      readTime: '4 menit baca',
+      metrics: [
+        { value: '95%', label: 'Keandalan Deteksi' },
+        { value: '700+', label: 'Sampel Uji Terkontrol' },
+        { value: '24 Konfig.', label: 'Matriks Fokus & Ukuran' },
+      ],
+      techStack: ['Python', 'OpenCV', 'MindVision SDK', 'Kamera Huateng Vision', 'Tkinter GUI', 'Thresholding Otsu'],
+      sections: {
+        problem: [
+          'Pembacaan kode QR industri menurun drastis saat ukuran tag menyusut atau kondisi pencahayaan berubah antar stasiun, terutama jika eksposur kamera dan tinggi fokus disetel secara kira-kira.',
+          'Selama magang di PT. Adhikara Wiyasa Gani, dibutuhkan antarmuka penyetelan praktis bagi operator sekaligus bukti empiris batas operasional yang andal.',
+        ],
+        architecture: [
+          'Membangun purwarupa pipeline deteksi QR kelas industri yang mengintegrasikan kamera Huateng Vision melalui MindVision SDK dengan prapemrosesan OpenCV.',
+          'Merancang GUI Tkinter kustom yang memberi operator kendali real-time atas Region of Interest (ROI), eksposur kamera, dan thresholding Otsu, lalu menjalankan studi DOE 24 konfigurasi (tinggi fokus 5–20 cm, ukuran QR 0,5–3,0 cm, 30 sampel per kasus uji).',
+        ],
+        tradeoffs: [
+          {
+            decision: 'Pendekatan Deteksi',
+            optionA: 'Detektor barcode/QR berbasis deep learning berat',
+            chosen: 'CV Tradisional (ROI + Eksposur + Thresholding Otsu)',
+            rationale: 'Prapemrosesan OpenCV klasik yang dipadukan dengan kendali perangkat keras kamera industri menghasilkan pendekodean deterministik berlatensi rendah tanpa ketergantungan GPU.',
+          },
+          {
+            decision: 'Kalibrasi Parameter',
+            optionA: 'Penyetelan visual ad-hoc di bawah satu kondisi cahaya',
+            chosen: 'Matriks 24 konfigurasi pada 700+ sampel',
+            rationale: 'Pengujian berbasis data di berbagai tinggi fokus dan dimensi QR memetakan batas keandalan secara terukur di bawah variasi pencahayaan.',
+          },
+        ],
+        results: [
+          'Mencapai keandalan deteksi 95% melalui optimasi parameter iteratif berbasis data pada lebih dari 700 sampel uji terkontrol.',
+          'Memvalidasi pendekodean QR real-time yang tangguh di berbagai kondisi cahaya sekitar melalui penyetelan parameter GUI secara langsung.',
+        ],
+      },
+    },
+    zh: {
+      title: '工业二维码检测流水线与光学参数优化',
+      subtitle:
+        '基于华腾威视工业相机与 MindVision SDK 的传统机器视觉流水线，通过 24 组光学配置与 700+ 受控测试样本完成了系统化优化。',
+      date: '2025',
+      readTime: '约 4 分钟阅读',
+      metrics: [
+        { value: '95%', label: '检测可靠性' },
+        { value: '700+', label: '受控测试样本' },
+        { value: '24 组配置', label: '焦距与尺寸矩阵' },
+      ],
+      techStack: ['Python', 'OpenCV', 'MindVision SDK', '华腾威视工业相机', 'Tkinter GUI', 'Otsu 大津二值化'],
+      sections: {
+        problem: [
+          '当标签尺寸缩小或各工位光照条件变化时，工业二维码识读率会急剧下降，尤其是依赖经验手动调节曝光与焦距高度时难以保持稳定。',
+          '在 PT. Adhikara Wiyasa Gani 实习期间，既需要面向操作员的实用调参界面，也需要量化验证可靠工作边界的实验依据。',
+        ],
+        architecture: [
+          '通过 MindVision SDK 集成华腾威视工业相机与 OpenCV 图像预处理，开发了工业级二维码检测流水线原型。',
+          '构建了定制 Tkinter GUI，支持操作员实时调节感兴趣区域 (ROI)、相机曝光及 Otsu 阈值分割，并开展了覆盖 24 组配置的实验设计研究（焦距高度 5–20 cm、二维码尺寸 0.5–3.0 cm，每组 30 个样本）。',
+        ],
+        tradeoffs: [
+          {
+            decision: '检测算法路线',
+            optionA: '重型深度学习条码/二维码检测器',
+            chosen: '传统机器视觉（ROI + 曝光控制 + Otsu 阈值分割）',
+            rationale: '将传统 OpenCV 预处理与工业相机硬件参数控制相结合，无需依赖 GPU 即可实现确定性的低延迟解码。',
+          },
+          {
+            decision: '参数标定方法',
+            optionA: '单一光照下的临时人工目测调参',
+            chosen: '覆盖 700+ 样本的 24 组配置矩阵实验',
+            rationale: '跨焦距高度与二维码尺寸的数据驱动测试精准量化了多变光照条件下的可靠识别边界。',
+          },
+        ],
+        results: [
+          '依托 700+ 受控测试样本的数据驱动迭代调优，实现了 95% 的检测可靠性。',
+          '验证了通过 GUI 实时调参在多变环境光照条件下稳定解码工业二维码的能力。',
         ],
       },
     },
